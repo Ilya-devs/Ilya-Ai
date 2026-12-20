@@ -1,0 +1,2899 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ilya AI — استوديو الذكاء الاصطناعي متعدد الوسائط</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#0A0F14',
+            abyss: '#0F3D3E',
+            ocean: '#2E6F73',
+            glacier: '#7FB3B8',
+            parchment: '#EADCC8',
+            copper: '#C6601F',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-void: #0A0F14;
+      --bg-abyss: #0F3D3E;
+      --bg-abyss-deep: #0b2c2e;
+      --bg-glass: rgba(15, 61, 62, 0.42);
+      --bg-glass-strong: rgba(10, 15, 20, 0.84);
+      --border-subtle: rgba(127, 179, 184, 0.16);
+      --border-strong: rgba(127, 179, 184, 0.30);
+      --ocean: #2E6F73;
+      --glacier: #7FB3B8;
+      --parchment: #EADCC8;
+      --parchment-dim: rgba(234, 220, 200, 0.72);
+      --parchment-muted: rgba(234, 220, 200, 0.48);
+      --copper: #C6601F;
+      --copper-hover: #d86e2a;
+      --copper-soft: rgba(198, 96, 31, 0.16);
+      --copper-glow: rgba(198, 96, 31, 0.38);
+      --code-bg: #070b0f;
+      --font-sans-ar: 'Cairo', 'Inter', system-ui, sans-serif;
+      --font-serif-ar: 'Amiri', 'Cormorant Garamond', Georgia, serif;
+      --font-sans-en: 'Inter', system-ui, sans-serif;
+      --font-serif-en: 'Cormorant Garamond', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --chat-font-size: 15px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-void);
+      color: var(--parchment);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    html[lang="ar"] body { font-family: var(--font-sans-ar); }
+    html[lang="en"] body { font-family: var(--font-sans-en); }
+
+    .brand-serif {
+      font-family: var(--font-serif-en);
+      letter-spacing: 0.02em;
+    }
+    html[lang="ar"] .editorial-title {
+      font-family: var(--font-serif-ar);
+      line-height: 1.35;
+    }
+    html[lang="en"] .editorial-title {
+      font-family: var(--font-serif-en);
+      letter-spacing: -0.01em;
+    }
+
+    /* Classic-Modern Atmospheric Background echoing the attached color plate */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 8% 22%, rgba(198, 96, 31, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 92% 76%, rgba(46, 111, 115, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 82% 16%, rgba(127, 179, 184, 0.10) 0%, transparent 34%),
+        radial-gradient(circle at 18% 84%, rgba(15, 61, 62, 0.32) 0%, transparent 45%),
+        linear-gradient(180deg, #090d12 0%, #0A0F14 50%, #070b0f 100%);
+    }
+
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image:
+        linear-gradient(rgba(234, 220, 200, 0.8) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(234, 220, 200, 0.8) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    }
+
+    /* Refined Glass Surfaces */
+    .glass-panel {
+      background: linear-gradient(160deg, rgba(15, 61, 62, 0.44) 0%, rgba(10, 15, 20, 0.78) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .glass-sidebar {
+      background: linear-gradient(180deg, rgba(12, 27, 32, 0.90) 0%, rgba(8, 13, 18, 0.96) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-inline-end: 1px solid var(--border-subtle);
+    }
+
+    .glass-topbar {
+      background: rgba(10, 15, 20, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .composer-shell {
+      background: linear-gradient(180deg, rgba(15, 61, 62, 0.34) 0%, rgba(10, 15, 20, 0.88) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(127, 179, 184, 0.24);
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(234, 220, 200, 0.08);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .composer-shell:focus-within {
+      border-color: rgba(198, 96, 31, 0.62);
+      box-shadow:
+        0 18px 48px rgba(0, 0, 0, 0.55),
+        0 0 0 3px rgba(198, 96, 31, 0.14),
+        inset 0 1px 0 rgba(234, 220, 200, 0.1);
+    }
+
+    /* Buttons & Interactions */
+    .btn-copper {
+      background: linear-gradient(135deg, #d16823 0%, #C6601F 55%, #a84d15 100%);
+      color: #fff7ee;
+      border: 1px solid rgba(234, 220, 200, 0.2);
+      box-shadow: 0 6px 20px rgba(198, 96, 31, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-copper:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow: 0 8px 24px rgba(198, 96, 31, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+    .btn-copper:active:not(:disabled) {
+      transform: translateY(0px) scale(0.98);
+    }
+    .btn-copper:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--parchment-dim);
+      border: 1px solid transparent;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(46, 111, 115, 0.28);
+      color: var(--parchment);
+      border-color: rgba(127, 179, 184, 0.22);
+    }
+
+    .btn-pill {
+      background: rgba(15, 61, 62, 0.52);
+      color: var(--parchment);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.18s ease;
+    }
+    .btn-pill:hover {
+      background: rgba(46, 111, 115, 0.46);
+      border-color: rgba(127, 179, 184, 0.36);
+    }
+    .btn-pill.active {
+      background: rgba(198, 96, 31, 0.2);
+      border-color: rgba(198, 96, 31, 0.58);
+      color: #ffdfc7;
+    }
+
+    /* Classic-Modern Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(127, 179, 184, 0.22);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(198, 96, 31, 0.52);
+    }
+
+    /* Chat Items */
+    .chat-item {
+      border: 1px solid transparent;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .chat-item:hover {
+      background: rgba(46, 111, 115, 0.22);
+      border-color: rgba(127, 179, 184, 0.16);
+    }
+    .chat-item.active {
+      background: linear-gradient(90deg, rgba(46, 111, 115, 0.42), rgba(15, 61, 62, 0.28));
+      border-color: rgba(127, 179, 184, 0.32);
+      position: relative;
+    }
+    html[dir="rtl"] .chat-item.active::before,
+    html[dir="ltr"] .chat-item.active::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      border-radius: 999px;
+      background: var(--copper);
+    }
+    html[dir="rtl"] .chat-item.active::before { right: 0; }
+    html[dir="ltr"] .chat-item.active::before { left: 0; }
+
+    /* Message Bubbles & Editorial Markdown */
+    .msg-user {
+      background: linear-gradient(145deg, rgba(46, 111, 115, 0.36) 0%, rgba(15, 61, 62, 0.58) 100%);
+      border: 1px solid rgba(127, 179, 184, 0.26);
+      color: var(--parchment);
+      font-size: var(--chat-font-size);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .msg-ai-body {
+      font-size: var(--chat-font-size);
+      line-height: 1.78;
+      color: var(--parchment);
+    }
+    .msg-ai-body p { margin: 0 0 0.85em 0; }
+    .msg-ai-body p:last-child { margin-bottom: 0; }
+    .msg-ai-body h1, .msg-ai-body h2, .msg-ai-body h3, .msg-ai-body h4 {
+      color: #f4e9d8;
+      font-weight: 700;
+      margin: 1.15em 0 0.5em 0;
+      line-height: 1.35;
+    }
+    .msg-ai-body h1 { font-size: 1.38em; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.28em; }
+    .msg-ai-body h2 { font-size: 1.22em; color: var(--glacier); }
+    .msg-ai-body h3 { font-size: 1.08em; }
+    .msg-ai-body ul, .msg-ai-body ol {
+      margin: 0.45em 0 0.9em 0;
+      padding-inline-start: 1.45em;
+    }
+    .msg-ai-body ul { list-style-type: disc; }
+    .msg-ai-body ol { list-style-type: decimal; }
+    .msg-ai-body li { margin-bottom: 0.34em; }
+    .msg-ai-body li::marker { color: var(--copper); }
+    .msg-ai-body strong { color: #f8efe2; font-weight: 700; }
+    .msg-ai-body em { color: #dce8e9; font-style: italic; }
+    .msg-ai-body blockquote {
+      margin: 0.85em 0;
+      padding: 0.65em 1em;
+      background: rgba(15, 61, 62, 0.28);
+      border-inline-start: 3px solid var(--copper);
+      border-radius: 6px;
+      color: var(--parchment-dim);
+    }
+    .msg-ai-body hr {
+      border: 0;
+      border-top: 1px solid var(--border-subtle);
+      margin: 1.2em 0;
+    }
+    .msg-ai-body a {
+      color: var(--glacier);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.15s ease;
+    }
+    .msg-ai-body a:hover { color: #f3c4a2; }
+
+    .msg-ai-body .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: rgba(15, 61, 62, 0.56);
+      color: #9dd0d5;
+      border: 1px solid rgba(127, 179, 184, 0.24);
+      padding: 0.1em 0.42em;
+      border-radius: 5px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.9em 0;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(7, 11, 15, 0.62);
+    }
+    .msg-ai-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93em;
+    }
+    .msg-ai-body th {
+      background: rgba(15, 61, 62, 0.66);
+      color: var(--parchment);
+      font-weight: 700;
+      text-align: start;
+      padding: 0.62em 0.85em;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .msg-ai-body td {
+      padding: 0.56em 0.85em;
+      border-bottom: 1px solid rgba(127, 179, 184, 0.1);
+      color: var(--parchment-dim);
+    }
+    .msg-ai-body tr:last-child td { border-bottom: 0; }
+
+    /* Code Block with Classic-Modern Syntax Highlighting */
+    .code-card {
+      margin: 0.9em 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--code-bg);
+      border: 1px solid rgba(127, 179, 184, 0.22);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      direction: ltr;
+      text-align: left;
+    }
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.85rem;
+      background: linear-gradient(90deg, rgba(15, 61, 62, 0.72), rgba(10, 15, 20, 0.92));
+      border-bottom: 1px solid rgba(127, 179, 184, 0.16);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .code-pre {
+      margin: 0;
+      padding: 0.95rem 1rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      color: #EADCC8;
+      tab-size: 2;
+    }
+    .code-pre.wrap-lines {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .tok-comment { color: #548c90; font-style: italic; }
+    .tok-string { color: #e28d52; }
+    .tok-number { color: #f0b27a; }
+    .tok-keyword { color: #7FB3B8; font-weight: 600; }
+    .tok-func { color: #f4e6d0; }
+    .tok-tag { color: #C6601F; }
+    .tok-attr { color: #8ec5ca; }
+
+    /* Typewriter Streaming Cursor */
+    .stream-cursor {
+      display: inline-block;
+      width: 7px;
+      height: 1.05em;
+      background: var(--copper);
+      vertical-align: -0.18em;
+      margin-inline-start: 3px;
+      border-radius: 2px;
+      box-shadow: 0 0 10px var(--copper-glow);
+      animation: blinkCursor 0.85s ease-in-out infinite;
+    }
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.15; }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-in {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pulseDot {
+      0%, 80%, 100% { transform: scale(0.65); opacity: 0.35; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .thinking-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--copper);
+      display: inline-block;
+      animation: pulseDot 1.25s infinite ease-in-out;
+    }
+    .thinking-dot:nth-child(2) { animation-delay: 0.18s; background: var(--glacier); }
+    .thinking-dot:nth-child(3) { animation-delay: 0.36s; background: var(--parchment); }
+
+    /* Starter Cards */
+    .starter-card {
+      background: linear-gradient(155deg, rgba(15, 61, 62, 0.38) 0%, rgba(10, 15, 20, 0.72) 100%);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .starter-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(198, 96, 31, 0.52);
+      background: linear-gradient(155deg, rgba(46, 111, 115, 0.34) 0%, rgba(15, 61, 62, 0.52) 100%);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      background: rgba(5, 8, 12, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Sidebar responsive drawer */
+    @media (max-width: 900px) {
+      .sidebar-panel {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        z-index: 50;
+        width: 290px;
+        max-width: 84vw;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      html[dir="rtl"] .sidebar-panel { right: 0; left: auto; transform: translateX(100%); }
+      html[dir="ltr"] .sidebar-panel { left: 0; right: auto; transform: translateX(-100%); }
+      .sidebar-panel.open { transform: translateX(0) !important; }
+    }
+    @media (min-width: 901px) {
+      .sidebar-panel {
+        width: 292px;
+        flex-shrink: 0;
+        transition: width 0.25s ease, opacity 0.2s ease;
+      }
+      .sidebar-panel.collapsed {
+        width: 0;
+        overflow: hidden;
+        border: 0;
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    /* Recording pulse */
+    .mic-active {
+      background: rgba(198, 96, 31, 0.28) !important;
+      color: #ffd3b3 !important;
+      border-color: rgba(198, 96, 31, 0.78) !important;
+      box-shadow: 0 0 0 4px rgba(198, 96, 31, 0.18);
+    }
+
+    /* Subtle Toast */
+    .toast-item {
+      background: linear-gradient(145deg, rgba(15, 61, 62, 0.96), rgba(10, 15, 20, 0.96));
+      border: 1px solid rgba(127, 179, 184, 0.34);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      color: var(--parchment);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-canvas"></div>
+  <div class="ambient-grid"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm hidden"></div>
+
+  <!-- Main App Shell -->
+  <div class="relative z-10 flex h-full w-full overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar-panel glass-sidebar flex flex-col h-full">
+      <!-- Brand Header -->
+      <div class="p-4 border-b border-[rgba(127,179,184,0.14)] flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Classic-Modern Geometric Emblem SVG -->
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border border-[rgba(198,96,31,0.45)] shadow-lg" style="background: linear-gradient(135deg, #0F3D3E 0%, #0A0F14 100%); box-shadow: 0 0 22px rgba(198,96,31,0.22);">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M14 2L24.5 8V20L14 26L3.5 20V8L14 2Z" stroke="#7FB3B8" stroke-width="1.3" stroke-opacity="0.7"/>
+              <path d="M14 6.2L16.3 11.7L21.8 14L16.3 16.3L14 21.8L11.7 16.3L6.2 14L11.7 11.7L14 6.2Z" fill="#C6601F"/>
+              <circle cx="14" cy="14" r="2.6" fill="#EADCC8"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="brand-serif text-xl font-bold tracking-wide text-[#EADCC8] leading-none flex items-center gap-1.5">
+              Ilya AI
+              <span class="text-[9px] font-sans font-semibold px-1.5 py-0.5 rounded-full bg-[rgba(198,96,31,0.2)] text-[#f3b68c] border border-[rgba(198,96,31,0.4)]">VL</span>
+            </div>
+            <div id="brandSub" class="text-[11px] text-[#7FB3B8] truncate mt-1">رؤية ذكية سريعة غير محدودة</div>
+          </div>
+        </div>
+        <button id="closeSidebarMobile" class="btn-ghost p-2 rounded-lg md:hidden" title="إغلاق القائمة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- New Chat Button -->
+      <div class="p-3">
+        <button id="newChatBtn" class="btn-copper w-full py-2.5 px-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span data-i18n="newChat">محادثة جديدة</span>
+          <span class="text-[10px] opacity-80 bg-black/25 px-1.5 py-0.5 rounded ms-auto hidden sm:inline font-mono">⌘K</span>
+        </button>
+      </div>
+
+      <!-- Search Chats -->
+      <div class="px-3 pb-2">
+        <div class="relative">
+          <svg class="absolute top-1/2 -translate-y-1/2 start-3 text-[#7FB3B8]/70" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="chatSearchInput" type="text" class="w-full ps-9 pe-3 py-2 text-xs rounded-lg bg-[#0A0F14]/70 border border-[rgba(127,179,184,0.18)] text-[#EADCC8] placeholder-[#EADCC8]/40 focus:outline-none focus:border-[#C6601F]/60 transition" data-i18n-placeholder="searchChats" placeholder="ابحث في المحادثات..." />
+        </div>
+      </div>
+
+      <!-- Chat List -->
+      <div id="chatListContainer" class="flex-1 overflow-y-auto px-2.5 py-2 space-y-1">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Sidebar Footer: Actions + Ilya Branding -->
+      <div class="p-3 border-t border-[rgba(127,179,184,0.14)] space-y-2.5 bg-[#070b0f]/45">
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="openSettingsBtn" class="btn-pill py-1.5 px-2.5 rounded-lg text-xs flex items-center justify-center gap-1.5">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span data-i18n="settings">الإعدادات</span>
+          </button>
+          <button id="openCurlBtn" class="btn-pill py-1.5 px-2.5 rounded-lg text-xs flex items-center justify-center gap-1.5">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span>cURL</span>
+          </button>
+        </div>
+
+        <a href="https://ilya3.pages.dev/" target="_blank" rel="noopener noreferrer" class="block rounded-xl p-2.5 border border-[rgba(127,179,184,0.16)] bg-[rgba(15,61,62,0.3)] hover:border-[rgba(198,96,31,0.45)] transition group">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-[#EADCC8] group-hover:text-[#ffd7ba] transition" data-i18n="rightsTitle">برمجة وتطوير: إيليا</div>
+              <div class="text-[10px] text-[#7FB3B8] font-mono truncate">ilya3.pages.dev ↗</div>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-[#C6601F] shadow-[0_0_8px_#C6601F] shrink-0"></span>
+          </div>
+          <div class="text-[9.5px] text-[#EADCC8]/45 mt-1" data-i18n="copyrightLine">© 2026 جميع الحقوق محفوظة لـ Ilya AI</div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="flex-1 flex flex-col min-w-0 h-full relative">
+
+      <!-- TOP BAR -->
+      <header class="glass-topbar h-14 px-3 sm:px-5 flex items-center justify-between gap-2 shrink-0 z-20">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="toggleSidebarBtn" class="btn-ghost p-2 rounded-lg shrink-0" title="القائمة الجانبية">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+          </button>
+
+          <div class="min-w-0 flex items-center gap-2">
+            <h1 id="activeChatTitle" class="text-sm font-bold text-[#EADCC8] truncate max-w-[160px] sm:max-w-[300px]">محادثة جديدة</h1>
+            <span class="hidden md:inline-flex items-center gap-1.5 text-[10px] px-2 py-0.5 rounded-full bg-[rgba(15,61,62,0.55)] border border-[rgba(127,179,184,0.22)] text-[#7FB3B8]">
+              <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-[#7FB3B8]"></span>
+              <span id="modelBadgeText" data-i18n="modelBadge">VL • بدون مفتاح</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Persona Quick Selector -->
+          <div class="relative hidden sm:block">
+            <select id="personaSelect" class="appearance-none bg-[rgba(15,61,62,0.5)] hover:bg-[rgba(46,111,115,0.45)] border border-[rgba(127,179,184,0.22)] text-[#EADCC8] text-xs rounded-lg ps-2.5 pe-7 py-1.5 focus:outline-none focus:border-[#C6601F]/60 cursor-pointer transition">
+              <!-- Populated by JS -->
+            </select>
+            <svg class="pointer-events-none absolute top-1/2 -translate-y-1/2 end-2 text-[#7FB3B8]" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+
+          <!-- Export Chat Button -->
+          <button id="exportChatBtn" class="btn-ghost p-2 rounded-lg" data-i18n-title="exportChat" title="تصدير المحادثة">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+
+          <!-- Audio Feedback Toggle -->
+          <button id="soundToggleBtn" class="btn-ghost p-2 rounded-lg" data-i18n-title="toggleSound" title="المؤثرات الصوتية">
+            <svg id="soundIconOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg id="soundIconOff" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+
+          <!-- Language Switcher AR / EN -->
+          <button id="langToggleBtn" class="btn-pill px-2.5 py-1 rounded-lg text-xs font-bold tracking-wide flex items-center gap-1" title="تغيير اللغة / Switch Language">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="langToggleLabel">EN</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- MESSAGES VIEWPORT -->
+      <section id="messagesViewport" class="flex-1 overflow-y-auto px-3 sm:px-6 py-5">
+        <div id="messagesInner" class="max-w-3xl mx-auto w-full space-y-6 pb-8">
+          <!-- Welcome screen OR messages rendered here -->
+        </div>
+      </section>
+
+      <!-- Scroll to Bottom Floating Pill -->
+      <button id="scrollBottomBtn" class="hidden fixed bottom-36 left-1/2 -translate-x-1/2 z-20 btn-pill rounded-full px-3 py-1.5 text-xs shadow-xl flex items-center gap-1.5">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+        <span data-i18n="scrollDown">الأسفل</span>
+      </button>
+
+      <!-- COMPOSER DOCK -->
+      <footer class="shrink-0 px-3 sm:px-6 pb-3 sm:pb-4 pt-1 z-20">
+        <div class="max-w-3xl mx-auto w-full">
+
+          <!-- Attachment URL Tray (Collapsible / Auto-visible when files exist or toggled) -->
+          <div id="attachmentDrawer" class="hidden mb-2.5 glass-panel rounded-2xl p-3 anim-in">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <svg class="text-[#C6601F]" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                <span class="text-xs font-bold text-[#EADCC8]" data-i18n="attachTitle">روابط الوسائط (صور و PDF)</span>
+                <span id="fileCountBadge" class="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-[rgba(15,61,62,0.75)] border border-[rgba(127,179,184,0.28)] text-[#7FB3B8]">0 / 10</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="clearUrlsBtn" class="hidden text-[11px] text-[#f3b68c] hover:underline px-1.5" data-i18n="clearAll">مسح الكل</button>
+                <button id="closeAttachBtn" class="btn-ghost p-1 rounded-md">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Add URL Input Row -->
+            <div class="flex gap-2 mb-2">
+              <input id="fileUrlInput" type="url" dir="ltr" class="flex-1 min-w-0 px-3 py-2 text-xs font-mono rounded-xl bg-[#0A0F14]/85 border border-[rgba(127,179,184,0.22)] text-[#EADCC8] placeholder-[#EADCC8]/35 focus:outline-none focus:border-[#C6601F]/70 transition" placeholder="https://example.com/image.jpg  (JPG, PNG, WEBP, GIF, PDF)" />
+              <button id="addUrlBtn" class="btn-copper px-3.5 py-2 rounded-xl text-xs font-bold shrink-0" data-i18n="addBtn">إضافة</button>
+            </div>
+
+            <div class="text-[10.5px] text-[#7FB3B8]/85 flex items-center gap-1.5 mb-2">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span data-i18n="urlHint">الحد الأقصى 10 روابط عامة مباشرة بدون كوكيز أو تسجيل دخول (يمكنك لصق عدة روابط دفعة واحدة).</span>
+            </div>
+
+            <!-- Attached Chips Preview Grid -->
+            <div id="attachedUrlsList" class="flex flex-wrap gap-2 empty:hidden"></div>
+          </div>
+
+          <!-- Main Composer Box -->
+          <div class="composer-shell rounded-2xl p-2.5 sm:p-3">
+            <!-- Inline Quick Preview of attached count when drawer closed -->
+            <div id="compactAttachBar" class="hidden flex-wrap items-center gap-1.5 mb-2 pb-2 border-b border-[rgba(127,179,184,0.12)]"></div>
+
+            <!-- Textarea -->
+            <textarea
+              id="promptInput"
+              rows="1"
+              class="w-full bg-transparent text-[#EADCC8] placeholder-[#EADCC8]/42 resize-none focus:outline-none text-sm sm:text-[15px] leading-relaxed px-1.5 max-h-48 overflow-y-auto"
+              data-i18n-placeholder="composerPlaceholder"
+              placeholder="اكتب رسالتك هنا أو أرفق روابط صور وملفات PDF..."
+            ></textarea>
+
+            <!-- Composer Toolbar -->
+            <div class="flex items-center justify-between gap-2 pt-2 mt-1 border-t border-[rgba(127,179,184,0.12)]">
+              <div class="flex items-center gap-1 sm:gap-1.5 flex-wrap">
+                <!-- Toggle Attachment Drawer -->
+                <button id="toggleAttachBtn" class="btn-pill px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-1.5">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  <span class="hidden sm:inline" data-i18n="mediaBtn">وسائط / PDF</span>
+                  <span id="toolbarFileCount" class="font-mono text-[10px] text-[#7FB3B8]">0/10</span>
+                </button>
+
+                <!-- Context Memory Toggle -->
+                <button id="contextToggleBtn" class="btn-pill active px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-1.5" data-i18n-title="contextToggleTip" title="تضمين سياق المحادثة السابقة">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>
+                  <span class="hidden md:inline" data-i18n="contextLabel">سياق ذكي</span>
+                </button>
+
+                <!-- Voice Input -->
+                <button id="voiceInputBtn" class="btn-ghost p-2 rounded-xl border border-transparent" data-i18n-title="voiceTip" title="إملاء صوتي">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                </button>
+
+                <!-- Mobile Persona button -->
+                <button id="openPersonaMobileBtn" class="sm:hidden btn-ghost p-2 rounded-xl" title="الشخصية / System">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="charCounter" class="text-[10px] font-mono text-[#EADCC8]/40 hidden sm:inline">0</span>
+
+                <!-- Stop Generation Button (hidden when idle) -->
+                <button id="stopBtn" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-[#2E6F73]/50 hover:bg-[#C6601F]/35 border border-[#C6601F]/65 text-[#EADCC8] flex items-center gap-1.5 transition">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-[#C6601F]"></span>
+                  <span data-i18n="stopBtn">إيقاف</span>
+                </button>
+
+                <!-- Send Button -->
+                <button id="sendBtn" class="btn-copper h-9 px-4 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                  <span data-i18n="sendBtn">إرسال</span>
+                  <svg id="sendArrowIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 px-1 mt-1.5 text-[10px] text-[#EADCC8]/42">
+            <span data-i18n="footerTip">Ilya AI متصل مباشرة بنموذج VL السريع • اضغط Enter للإرسال و Shift+Enter لسطر جديد</span>
+            <a href="https://ilya3.pages.dev/" target="_blank" rel="noopener noreferrer" class="text-[#7FB3B8]/80 hover:text-[#C6601F] transition font-mono shrink-0">ilya3.pages.dev</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- MODAL: SETTINGS -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-2xl anim-in">
+      <div class="px-5 py-4 border-b border-[rgba(127,179,184,0.16)] flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#C6601F]"></span>
+          <h2 class="text-base font-bold text-[#EADCC8]" data-i18n="settingsModalTitle">إعدادات Ilya AI</h2>
+        </div>
+        <button data-close-modal="settingsModal" class="btn-ghost p-1.5 rounded-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs">
+        <!-- API Endpoint -->
+        <div>
+          <label class="block font-bold text-[#EADCC8] mb-1.5" data-i18n="apiEndpointLabel">رابط الخادم (API Endpoint)</label>
+          <div class="flex gap-2">
+            <input id="settingEndpoint" type="url" dir="ltr" class="flex-1 px-3 py-2 rounded-xl bg-[#0A0F14]/85 border border-[rgba(127,179,184,0.22)] text-[#EADCC8] font-mono text-xs focus:outline-none focus:border-[#C6601F]" />
+            <button id="resetEndpointBtn" class="btn-pill px-3 rounded-xl text-[11px]" data-i18n="resetBtn">افتراضي</button>
+          </div>
+          <p class="text-[10.5px] text-[#7FB3B8]/80 mt-1" data-i18n="apiEndpointHelp">يستخدم هذا الرابط لإرسال طلبات POST مع البث المباشر (-N) بدون مفتاح.</p>
+        </div>
+
+        <!-- System Prompt -->
+        <div>
+          <label class="block font-bold text-[#EADCC8] mb-1.5" data-i18n="systemPromptLabel">تعليمات النظام (System Prompt)</label>
+          <textarea id="settingSystemPrompt" rows="3" class="w-full px-3 py-2 rounded-xl bg-[#0A0F14]/85 border border-[rgba(127,179,184,0.22)] text-[#EADCC8] text-xs leading-relaxed focus:outline-none focus:border-[#C6601F]"></textarea>
+        </div>
+
+        <!-- Persona Presets -->
+        <div>
+          <label class="block font-bold text-[#EADCC8] mb-1.5" data-i18n="personaPresetsLabel">أوضاع شخصية الذكاء الاصطناعي</label>
+          <div id="settingsPersonaGrid" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Font Size & History Turns -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div>
+            <label class="block font-bold text-[#EADCC8] mb-1.5" data-i18n="fontSizeLabel">حجم خط المحادثة</label>
+            <select id="settingFontSize" class="w-full px-3 py-2 rounded-xl bg-[#0A0F14]/85 border border-[rgba(127,179,184,0.22)] text-[#EADCC8] text-xs focus:outline-none focus:border-[#C6601F]">
+              <option value="13.5px" data-i18n="fontSmall">مضغوط (13.5px)</option>
+              <option value="15px" data-i18n="fontMedium">قياسي (15px)</option>
+              <option value="17px" data-i18n="fontLarge">كبير (17px)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-[#EADCC8] mb-1.5" data-i18n="historyTurnsLabel">عدد الرسائل في السياق</label>
+            <select id="settingContextTurns" class="w-full px-3 py-2 rounded-xl bg-[#0A0F14]/85 border border-[rgba(127,179,184,0.22)] text-[#EADCC8] text-xs focus:outline-none focus:border-[#C6601F]">
+              <option value="4">4</option>
+              <option value="6">6</option>
+              <option value="10">10</option>
+              <option value="14">14</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Toggles -->
+        <div class="space-y-2.5 pt-2 border-t border-[rgba(127,179,184,0.14)]">
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="text-[#EADCC8]" data-i18n="streamToggleLabel">تفعيل البث المباشر (Streaming / -N)</span>
+            <input id="settingStream" type="checkbox" class="accent-[#C6601F] w-4 h-4 cursor-pointer" />
+          </label>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="text-[#EADCC8]" data-i18n="soundToggleLabel">تفعيل المؤثرات الصوتية الخفيفة</span>
+            <input id="settingSound" type="checkbox" class="accent-[#C6601F] w-4 h-4 cursor-pointer" />
+          </label>
+        </div>
+
+        <!-- Data Backup -->
+        <div class="pt-3 border-t border-[rgba(127,179,184,0.14)] space-y-2">
+          <div class="font-bold text-[#EADCC8]" data-i18n="dataMgmtLabel">إدارة البيانات والنسخ الاحتياطي</div>
+          <div class="flex flex-wrap gap-2">
+            <button id="exportAllBtn" class="btn-pill px-3 py-1.5 rounded-lg text-[11px]" data-i18n="exportAllJson">تصدير الكل JSON</button>
+            <label class="btn-pill px-3 py-1.5 rounded-lg text-[11px] cursor-pointer">
+              <span data-i18n="importJson">استيراد JSON</span>
+              <input id="importAllInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="clearAllDataBtn" class="px-3 py-1.5 rounded-lg text-[11px] border border-[#C6601F]/50 bg-[#C6601F]/15 text-[#ffd2b5] hover:bg-[#C6601F]/30 transition" data-i18n="wipeAllBtn">مسح جميع المحادثات</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 border-t border-[rgba(127,179,184,0.14)] bg-[#070b0f]/50 flex items-center justify-between">
+        <a href="https://ilya3.pages.dev/" target="_blank" rel="noopener noreferrer" class="text-[11px] text-[#7FB3B8] hover:text-[#C6601F] font-mono">ilya3.pages.dev</a>
+        <button id="saveSettingsBtn" class="btn-copper px-4 py-2 rounded-xl text-xs font-bold" data-i18n="saveBtn">حفظ الإعدادات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: cURL INSPECTOR -->
+  <div id="curlModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl anim-in">
+      <div class="px-5 py-4 border-b border-[rgba(127,179,184,0.16)] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="text-[#C6601F]" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <h2 class="text-sm font-bold text-[#EADCC8]" data-i18n="curlModalTitle">معاينة طلب cURL الفعلي</h2>
+        </div>
+        <button data-close-modal="curlModal" class="btn-ghost p-1.5 rounded-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3">
+        <p class="text-xs text-[#EADCC8]/75" data-i18n="curlModalDesc">يعرض هذا الأمر الطلب المطابق تماماً لما يرسله Ilya AI إلى الخادم.</p>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="text-[#7FB3B8]">bash • curl -N</span>
+            <button id="copyCurlBtn" class="text-[11px] text-[#EADCC8] hover:text-[#C6601F] transition font-semibold" data-i18n="copyBtn">نسخ</button>
+          </div>
+          <pre id="curlPreviewCode" class="code-pre wrap-lines"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RENAME / CONFIRM / EDIT (Generic In-Page Dialog) -->
+  <div id="dialogModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl w-full max-w-md overflow-hidden shadow-2xl anim-in">
+      <div class="px-5 py-4 border-b border-[rgba(127,179,184,0.16)] flex items-center justify-between">
+        <h3 id="dialogTitle" class="text-sm font-bold text-[#EADCC8]"></h3>
+        <button data-close-modal="dialogModal" class="btn-ghost p-1 rounded-lg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3">
+        <p id="dialogBody" class="text-xs text-[#EADCC8]/80 leading-relaxed"></p>
+        <input id="dialogInput" type="text" class="hidden w-full px-3 py-2 rounded-xl bg-[#0A0F14]/85 border border-[rgba(127,179,184,0.24)] text-[#EADCC8] text-xs focus:outline-none focus:border-[#C6601F]" />
+        <textarea id="dialogTextarea" rows="4" class="hidden w-full px-3 py-2 rounded-xl bg-[#0A0F14]/85 border border-[rgba(127,179,184,0.24)] text-[#EADCC8] text-xs leading-relaxed focus:outline-none focus:border-[#C6601F]"></textarea>
+      </div>
+      <div class="px-5 py-3 border-t border-[rgba(127,179,184,0.14)] flex justify-end gap-2 bg-[#070b0f]/45">
+        <button id="dialogCancelBtn" class="btn-pill px-4 py-1.5 rounded-xl text-xs" data-i18n="cancelBtn">إلغاء</button>
+        <button id="dialogConfirmBtn" class="btn-copper px-4 py-1.5 rounded-xl text-xs font-bold" data-i18n="confirmBtn">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMAGE LIGHTBOX -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="relative max-w-4xl max-h-[90vh] flex flex-col items-center gap-3 anim-in">
+      <button data-close-modal="lightboxModal" class="self-end btn-pill p-2 rounded-full">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <img id="lightboxImg" src="" alt="Preview" class="max-w-full max-h-[76vh] rounded-2xl border border-[rgba(127,179,184,0.3)] shadow-2xl object-contain bg-[#0A0F14]" />
+      <a id="lightboxLink" href="#" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-[#7FB3B8] hover:text-[#C6601F] underline truncate max-w-[85vw]"></a>
+    </div>
+  </div>
+
+  <!-- TOAST STACK -->
+  <div id="toastStack" class="fixed top-16 end-4 z-[60] flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // CONSTANTS & I18N DICTIONARY
+      // ============================================================
+      const DEFAULT_ENDPOINT = 'https://api.dark.ps/llm/vl';
+      const MAX_FILES = 10;
+      const STORAGE_KEY = 'ilya_ai_vl_studio_v1';
+
+      const I18N = {
+        ar: {
+          dir: 'rtl',
+          lang: 'ar',
+          langToggle: 'EN',
+          brandSub: 'رؤية ذكية سريعة غير محدودة',
+          newChat: 'محادثة جديدة',
+          searchChats: 'ابحث في المحادثات...',
+          settings: 'الإعدادات',
+          rightsTitle: 'برمجة وتطوير: إيليا',
+          copyrightLine: '© 2026 جميع الحقوق محفوظة لـ Ilya AI',
+          modelBadge: 'VL • بدون مفتاح',
+          exportChat: 'تصدير المحادثة',
+          toggleSound: 'المؤثرات الصوتية',
+          scrollDown: 'الأسفل',
+          attachTitle: 'روابط الوسائط (صور و PDF)',
+          clearAll: 'مسح الكل',
+          addBtn: 'إضافة',
+          urlHint: 'الحد الأقصى 10 روابط عامة مباشرة بدون كوكيز أو تسجيل دخول (يمكنك لصق عدة روابط دفعة واحدة).',
+          composerPlaceholder: 'اكتب رسالتك هنا أو أرفق روابط صور وملفات PDF...',
+          mediaBtn: 'وسائط / PDF',
+          contextLabel: 'سياق ذكي',
+          contextToggleTip: 'تضمين آخر رسائل المحادثة داخل الطلب لمواصلة الحوار بذكاء',
+          voiceTip: 'إملاء صوتي',
+          stopBtn: 'إيقاف',
+          sendBtn: 'إرسال',
+          footerTip: 'Ilya AI متصل مباشرة بنموذج VL السريع • Enter للإرسال و Shift+Enter لسطر جديد',
+          settingsModalTitle: 'إعدادات Ilya AI',
+          apiEndpointLabel: 'رابط الخادم (API Endpoint)',
+          resetBtn: 'افتراضي',
+          apiEndpointHelp: 'يستخدم هذا الرابط لإرسال طلبات POST مع البث المباشر (-N) بدون مفتاح.',
+          systemPromptLabel: 'تعليمات النظام (System Prompt)',
+          personaPresetsLabel: 'أوضاع شخصية الذكاء الاصطناعي',
+          fontSizeLabel: 'حجم خط المحادثة',
+          fontSmall: 'مضغوط (13.5px)',
+          fontMedium: 'قياسي (15px)',
+          fontLarge: 'كبير (17px)',
+          historyTurnsLabel: 'عدد الرسائل في السياق',
+          streamToggleLabel: 'تفعيل البث المباشر (Streaming / -N)',
+          soundToggleLabel: 'تفعيل المؤثرات الصوتية الخفيفة',
+          dataMgmtLabel: 'إدارة البيانات والنسخ الاحتياطي',
+          exportAllJson: 'تصدير الكل JSON',
+          importJson: 'استيراد JSON',
+          wipeAllBtn: 'مسح جميع المحادثات',
+          saveBtn: 'حفظ الإعدادات',
+          curlModalTitle: 'معاينة طلب cURL الفعلي',
+          curlModalDesc: 'يعرض هذا الأمر الطلب المطابق تماماً لما يرسله Ilya AI إلى الخادم.',
+          copyBtn: 'نسخ',
+          copied: 'تم النسخ!',
+          cancelBtn: 'إلغاء',
+          confirmBtn: 'تأكيد',
+          welcomeEyebrow: 'استوديو الرؤية واللغة • ilya3.pages.dev',
+          welcomeTitle: 'كيف أساعدك اليوم؟',
+          welcomeDesc: 'مساعد Ilya AI فائق السرعة وغير محدود بدون مفتاح API. يحلل الصور وملفات PDF بدقة عالية، ويكتب الأكواد بتنسيق هندسي أنيق.',
+          pinnedHeader: 'المثبتة',
+          recentHeader: 'المحادثات الأخيرة',
+          noChatsFound: 'لا توجد محادثات مطابقة للبحث.',
+          emptyChatsHint: 'ابدأ محادثة جديدة من الزر بالأعلى.',
+          renameChat: 'إعادة تسمية المحادثة',
+          renamePlaceholder: 'اكتب العنوان الجديد...',
+          deleteChatTitle: 'حذف المحادثة',
+          deleteChatMsg: 'هل تريد حذف هذه المحادثة نهائياً؟',
+          wipeAllTitle: 'مسح جميع البيانات',
+          wipeAllMsg: 'سيتم حذف جميع المحادثات المحفوظة محلياً. هل أنت متأكد؟',
+          editMessageTitle: 'تعديل الرسالة وإعادة الإرسال',
+          maxFilesError: 'وصلت للحد الأقصى المسموح به (10 روابط لكل طلب).',
+          invalidUrlError: 'يرجى إدخال رابط يبدأ بـ http:// أو https://',
+          addedUrlsToast: 'تمت إضافة الروابط بنجاح',
+          duplicateUrlToast: 'الرابط مضاف مسبقاً',
+          settingsSaved: 'تم حفظ الإعدادات بنجاح',
+          chatExported: 'تم تصدير المحادثة بصيغة Markdown',
+          importSuccess: 'تم استيراد المحادثات بنجاح',
+          importError: 'تعذر قراءة ملف JSON',
+          voiceUnsupported: 'المتصفح الحالي لا يدعم الإملاء الصوتي',
+          voiceListening: 'جاري الاستماع لصوتك...',
+          retryBtn: 'إعادة المحاولة',
+          regenerateBtn: 'إعادة التوليد',
+          editBtn: 'تعديل',
+          listenBtn: 'استماع',
+          stopListenBtn: 'إيقاف الصوت',
+          wrapBtn: 'التفاف',
+          downloadBtn: 'تنزيل',
+          errorTitle: 'تعذر إكمال الاتصال بالخادم',
+          errorHint: 'تأكد من اتصالك بالإنترنت، وأن روابط الوسائط عامة بدون كوكيز أو تسجيل دخول. إذا كنت تختبر التطبيق محلياً أو من نطاق يمنع الاتصال المباشر، يمكنك تعيين وسيط من الإعدادات أو نسخ أمر cURL وتشغيله مباشرة.',
+          stoppedLabel: 'تم إيقاف التوليد',
+          youLabel: 'أنت',
+          wordsLabel: 'كلمة',
+          secLabel: 'ث',
+          attachmentAddedLabel: 'ملف مرفق',
+          starters: [
+            {
+              icon: 'code',
+              title: 'هندسة وتصميم واجهة',
+              desc: 'صمم بطاقة منتج احترافية بألوان كلاسيكية مودرن',
+              prompt: 'صمم لي مكون بطاقة منتج (HTML + CSS) بأسلوب كلاسيكي مودرن فخم باستخدام الألوان #0A0F14 و #0F3D3E و #EADCC8 و #C6601F مع تأثيرات تفاعلية ناعمة.'
+            },
+            {
+              icon: 'vision',
+              title: 'تحليل صورة أو PDF',
+              desc: 'استخرج النصوص والأفكار من روابط وسائط حتى 10 ملفات',
+              prompt: 'اشرح لي كيف أرفق رابط صورة أو ملف PDF عام بشكل صحيح لتحليله بدقة، واذكر أهم النقاط التي يمكنك استخراجها من المستندات.',
+              openAttach: true
+            },
+            {
+              icon: 'arch',
+              title: 'بناء API نظيف',
+              desc: 'اكتب هيكل مشروع عملي ومنظم مع أفضل الممارسات',
+              prompt: 'اكتب لي مثالاً عملياً بلغة JavaScript للاتصال بـ Streaming API باستخدام fetch و ReadableStream مع AbortController ومعالجة الأخطاء.'
+            },
+            {
+              icon: 'write',
+              title: 'صياغة احترافية ثنائية اللغة',
+              desc: 'اكتب رسالة أو خطة عمل بأسلوب راقٍ بالعربية والإنجليزية',
+              prompt: 'اكتب لي نبذة تعريفية فخمة (بالعربية والإنجليزية) لمشروع Ilya AI لنشرها على موقع ilya3.pages.dev.'
+            }
+          ]
+        },
+        en: {
+          dir: 'ltr',
+          lang: 'en',
+          langToggle: 'AR',
+          brandSub: 'Fast Unlimited Vision AI',
+          newChat: 'New Chat',
+          searchChats: 'Search conversations...',
+          settings: 'Settings',
+          rightsTitle: 'Engineered by Ilya',
+          copyrightLine: '© 2026 All rights reserved — Ilya AI',
+          modelBadge: 'VL • Keyless',
+          exportChat: 'Export chat',
+          toggleSound: 'Sound effects',
+          scrollDown: 'Bottom',
+          attachTitle: 'Media URLs (Images & PDF)',
+          clearAll: 'Clear all',
+          addBtn: 'Add',
+          urlHint: 'Max 10 direct public URLs without cookies or session auth (paste multiple at once).',
+          composerPlaceholder: 'Write your message or attach image/PDF URLs...',
+          mediaBtn: 'Media / PDF',
+          contextLabel: 'Smart Context',
+          contextToggleTip: 'Include recent conversation turns inside the prompt for continuity',
+          voiceTip: 'Voice dictation',
+          stopBtn: 'Stop',
+          sendBtn: 'Send',
+          footerTip: 'Ilya AI connected to the fast VL endpoint • Enter to send, Shift+Enter for new line',
+          settingsModalTitle: 'Ilya AI Settings',
+          apiEndpointLabel: 'API Endpoint',
+          resetBtn: 'Default',
+          apiEndpointHelp: 'Used for keyless POST requests with real-time streaming (-N).',
+          systemPromptLabel: 'System Prompt',
+          personaPresetsLabel: 'AI Persona Presets',
+          fontSizeLabel: 'Chat Font Size',
+          fontSmall: 'Compact (13.5px)',
+          fontMedium: 'Standard (15px)',
+          fontLarge: 'Large (17px)',
+          historyTurnsLabel: 'Context Window Turns',
+          streamToggleLabel: 'Enable Live Streaming (-N)',
+          soundToggleLabel: 'Subtle UI Sound Feedback',
+          dataMgmtLabel: 'Data & Backup',
+          exportAllJson: 'Export All JSON',
+          importJson: 'Import JSON',
+          wipeAllBtn: 'Clear All Chats',
+          saveBtn: 'Save Settings',
+          curlModalTitle: 'Live cURL Request Inspector',
+          curlModalDesc: 'Exact command mirroring what Ilya AI sends to the server.',
+          copyBtn: 'Copy',
+          copied: 'Copied!',
+          cancelBtn: 'Cancel',
+          confirmBtn: 'Confirm',
+          welcomeEyebrow: 'Vision-Language Studio • ilya3.pages.dev',
+          welcomeTitle: 'How can I help today?',
+          welcomeDesc: 'Ilya AI is fast, unlimited, and keyless. Analyze up to 10 images or PDFs, write clean formatted code, and converse fluently in Arabic or English.',
+          pinnedHeader: 'Pinned',
+          recentHeader: 'Recent Chats',
+          noChatsFound: 'No matching conversations found.',
+          emptyChatsHint: 'Start a new conversation above.',
+          renameChat: 'Rename Conversation',
+          renamePlaceholder: 'Enter new title...',
+          deleteChatTitle: 'Delete Conversation',
+          deleteChatMsg: 'Permanently delete this conversation?',
+          wipeAllTitle: 'Clear All Data',
+          wipeAllMsg: 'All locally saved chats will be removed. Continue?',
+          editMessageTitle: 'Edit & Resend Message',
+          maxFilesError: 'Maximum limit reached (10 URLs per request).',
+          invalidUrlError: 'Please enter a valid URL starting with http:// or https://',
+          addedUrlsToast: 'URL(s) added',
+          duplicateUrlToast: 'URL already attached',
+          settingsSaved: 'Settings saved',
+          chatExported: 'Exported as Markdown',
+          importSuccess: 'Conversations imported',
+          importError: 'Could not parse JSON file',
+          voiceUnsupported: 'Speech recognition is not supported in this browser',
+          voiceListening: 'Listening...',
+          retryBtn: 'Retry',
+          regenerateBtn: 'Regenerate',
+          editBtn: 'Edit',
+          listenBtn: 'Listen',
+          stopListenBtn: 'Stop audio',
+          wrapBtn: 'Wrap',
+          downloadBtn: 'Download',
+          errorTitle: 'Could not complete server request',
+          errorHint: 'Verify your connection and ensure attached URLs are publicly accessible without cookies or logins. If needed, adjust the endpoint in Settings or copy the cURL command directly.',
+          stoppedLabel: 'Generation stopped',
+          youLabel: 'You',
+          wordsLabel: 'words',
+          secLabel: 's',
+          attachmentAddedLabel: 'attached',
+          starters: [
+            {
+              icon: 'code',
+              title: 'Design Engineer UI',
+              desc: 'Craft a classic-modern component using this exact palette',
+              prompt: 'Build a sleek classic-modern product card (HTML + CSS) using #0A0F14, #0F3D3E, #EADCC8, and #C6601F with refined hover transitions.'
+            },
+            {
+              icon: 'vision',
+              title: 'Analyze Images or PDFs',
+              desc: 'Extract text and insights from up to 10 public file URLs',
+              prompt: 'Explain the best way to attach public image and PDF URLs for analysis, and list what details you can extract from visual documents.',
+              openAttach: true
+            },
+            {
+              icon: 'arch',
+              title: 'Clean Streaming Client',
+              desc: 'Write a robust JS fetch stream reader with cancellation',
+              prompt: 'Write a clean JavaScript example for consuming a streaming POST API using fetch, ReadableStream, and AbortController with solid error handling.'
+            },
+            {
+              icon: 'write',
+              title: 'Bilingual Launch Copy',
+              desc: 'Draft refined Arabic & English copy for ilya3.pages.dev',
+              prompt: 'Write a polished bilingual (English & Arabic) showcase introduction for Ilya AI hosted at ilya3.pages.dev.'
+            }
+          ]
+        }
+      };
+
+      const PERSONAS = [
+        {
+          id: 'default',
+          ar: 'المساعد الذكي (افتراضي)',
+          en: 'Smart Assistant',
+          system: 'You are Ilya AI, a fast, insightful, and refined multimodal Vision-Language AI assistant created by Ilya (https://ilya3.pages.dev/). Respond cleanly in the user\'s language using clear Markdown and well-formatted code blocks.'
+        },
+        {
+          id: 'design_engineer',
+          ar: 'مهندس التصميم (UI/UX)',
+          en: 'Design Engineer',
+          system: 'You are Ilya AI acting as a Senior Design Engineer. Think with architectural precision, typography discipline, balanced color contrast, and responsive modern-classic aesthetics. Provide clean production-ready code.'
+        },
+        {
+          id: 'architect',
+          ar: 'مهندس برمجيات متكامل',
+          en: 'Full-Stack Architect',
+          system: 'You are Ilya AI acting as a Principal Software Architect. Write modular, secure, bug-free code with clear explanations, edge-case handling, and clean formatting.'
+        },
+        {
+          id: 'vision',
+          ar: 'محلل الصور وملفات PDF',
+          en: 'Vision & PDF Analyst',
+          system: 'You are Ilya AI specialized in analyzing images and PDF documents. Extract exact text, structured tables, key insights, and visual details systematically and accurately.'
+        },
+        {
+          id: 'writer',
+          ar: 'كاتب ومترجم احترافي',
+          en: 'Writer & Translator',
+          system: 'You are Ilya AI acting as an eloquent bilingual editor and translator in Arabic and English. Deliver clear, natural, classic-modern prose without fluff.'
+        },
+        {
+          id: 'concise',
+          ar: 'مختصر ومباشر',
+          en: 'Concise & Direct',
+          system: 'You are Ilya AI in ultra-concise mode. Answer accurately in the fewest clear sentences or bullet points needed.'
+        }
+      ];
+
+      // ============================================================
+      // STATE MANAGEMENT
+      // ============================================================
+      const defaultState = {
+        lang: 'ar',
+        chats: [],
+        activeChatId: null,
+        pendingUrls: [],
+        attachDrawerOpen: false,
+        settings: {
+          endpoint: DEFAULT_ENDPOINT,
+          personaId: 'default',
+          systemPrompt: PERSONAS[0].system,
+          includeContext: true,
+          contextTurns: 6,
+          stream: true,
+          sound: true,
+          fontSize: '15px'
+        }
+      };
+
+      let state = loadState();
+      let activeAbortController = null;
+      let isGenerating = false;
+      let lastRequestPayload = null;
+      let recognition = null;
+      let isRecording = false;
+      let speakingMsgId = null;
+
+      function uid(prefix = 'id') {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          const parsed = JSON.parse(raw);
+          return {
+            ...structuredClone(defaultState),
+            ...parsed,
+            pendingUrls: [],
+            attachDrawerOpen: false,
+            settings: {
+              ...defaultState.settings,
+              ...(parsed.settings || {})
+            }
+          };
+        } catch {
+          return structuredClone(defaultState);
+        }
+      }
+
+      function saveState() {
+        try {
+          const toSave = {
+            lang: state.lang,
+            chats: state.chats,
+            activeChatId: state.activeChatId,
+            settings: state.settings
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+        } catch {
+          // Ignore storage quota / sandbox restrictions
+        }
+      }
+
+      function t(key) {
+        return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ar[key] || key;
+      }
+
+      function getActiveChat() {
+        return state.chats.find(c => c.id === state.activeChatId) || null;
+      }
+
+      function createNewChat(switchTo = true) {
+        const chat = {
+          id: uid('chat'),
+          title: t('newChat'),
+          pinned: false,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          messages: []
+        };
+        state.chats.unshift(chat);
+        if (switchTo) state.activeChatId = chat.id;
+        saveState();
+        return chat;
+      }
+
+      // ============================================================
+      // AUDIO FEEDBACK (Subtle Web Audio synthesizer)
+      // ============================================================
+      let audioCtx = null;
+      function playTone(type = 'send') {
+        if (!state.settings.sound) return;
+        try {
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return;
+          if (!audioCtx) audioCtx = new AudioCtor();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          if (type === 'send') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(390, now);
+            osc.frequency.exponentialRampToValueAtTime(560, now + 0.08);
+            gain.gain.setValueAtTime(0.035, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+            osc.start(now);
+            osc.stop(now + 0.15);
+          } else if (type === 'done') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.12);
+            gain.gain.setValueAtTime(0.03, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          } else if (type === 'error') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(240, now);
+            osc.frequency.exponentialRampToValueAtTime(160, now + 0.16);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+            osc.start(now);
+            osc.stop(now + 0.22);
+          }
+        } catch {
+          // Silently ignore audio errors
+        }
+      }
+
+      // ============================================================
+      // SAFE CLIPBOARD & TOASTS
+      // ============================================================
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch {
+          // fallback below
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch {
+          return false;
+        }
+      }
+
+      function showToast(message, variant = 'info') {
+        const stack = document.getElementById('toastStack');
+        const el = document.createElement('div');
+        el.className = 'toast-item pointer-events-auto px-3.5 py-2.5 rounded-xl text-xs flex items-center gap-2 anim-in';
+        const dotColor = variant === 'error' ? '#C6601F' : variant === 'success' ? '#7FB3B8' : '#EADCC8';
+        el.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0" style="background:${dotColor}; box-shadow:0 0 8px ${dotColor}"></span><span class="leading-snug">${escapeHtml(message)}</span>`;
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-6px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2800);
+      }
+
+      // ============================================================
+      // IN-PAGE MODAL DIALOGS (Replaces alert/confirm/prompt)
+      // ============================================================
+      let dialogResolver = null;
+      function openDialog({ title, body = '', mode = 'confirm', defaultValue = '', placeholder = '' }) {
+        return new Promise((resolve) => {
+          dialogResolver = resolve;
+          document.getElementById('dialogTitle').textContent = title;
+          document.getElementById('dialogBody').textContent = body;
+          const inp = document.getElementById('dialogInput');
+          const ta = document.getElementById('dialogTextarea');
+          inp.classList.add('hidden');
+          ta.classList.add('hidden');
+          if (mode === 'input') {
+            inp.classList.remove('hidden');
+            inp.value = defaultValue;
+            inp.placeholder = placeholder;
+            setTimeout(() => inp.focus(), 60);
+          } else if (mode === 'textarea') {
+            ta.classList.remove('hidden');
+            ta.value = defaultValue;
+            ta.placeholder = placeholder;
+            setTimeout(() => ta.focus(), 60);
+          }
+          document.getElementById('dialogModal').classList.remove('hidden');
+        });
+      }
+
+      function closeDialog(result = null) {
+        document.getElementById('dialogModal').classList.add('hidden');
+        if (dialogResolver) {
+          const fn = dialogResolver;
+          dialogResolver = null;
+          fn(result);
+        }
+      }
+
+      // ============================================================
+      // SAFE MARKDOWN & SYNTAX HIGHLIGHTING ENGINE
+      // ============================================================
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function highlightCode(rawCode, lang = '') {
+        const l = (lang || '').toLowerCase();
+        const code = escapeHtml(rawCode);
+        const tokens = [];
+        const stash = (cls, match) => {
+          const idx = tokens.length;
+          tokens.push(`<span class="${cls}">${match}</span>`);
+          return `___ILYA_TOK_${idx}___`;
+        };
+
+        let out = code;
+        // Comments
+        if (['html', 'xml', 'svg'].includes(l)) {
+          out = out.replace(/(&lt;!--[\s\S]*?--&gt;)/g, (m) => stash('tok-comment', m));
+        } else if (['python', 'py', 'bash', 'sh', 'yaml', 'yml', 'ruby', 'r'].includes(l)) {
+          out = out.replace(/(#[^\n]*)/g, (m) => stash('tok-comment', m));
+        } else if (['sql'].includes(l)) {
+          out = out.replace(/(--[^\n]*)/g, (m) => stash('tok-comment', m));
+        } else {
+          out = out.replace(/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)/g, (m) => stash('tok-comment', m));
+        }
+
+        // Strings
+        out = out.replace(/(&quot;(?:\\.|[^&]|&(?!quot;))*?&quot;|&#39;(?:\\.|[^&]|&(?!#39;))*?&#39;|`[\s\S]*?`)/g, (m) => stash('tok-string', m));
+
+        // HTML tags
+        if (['html', 'xml', 'svg', 'jsx', 'tsx', 'vue'].includes(l)) {
+          out = out.replace(/(&lt;\/?[a-zA-Z0-9_-]+)/g, (m) => stash('tok-tag', m));
+        }
+
+        // Keywords
+        const kwRegex = /\b(const|let|var|function|return|if|else|for|while|switch|case|break|continue|async|await|try|catch|finally|throw|new|class|extends|import|export|from|default|def|elif|pass|with|as|lambda|yield|True|False|None|true|false|null|undefined|SELECT|FROM|WHERE|INSERT|UPDATE|DELETE|JOIN|CREATE|TABLE|DROP|ORDER|BY|GROUP|LIMIT|curl|echo|sudo|cd|ls|mkdir|rm|cp|mv|cat|grep|awk|sed)\b/g;
+        out = out.replace(kwRegex, (m) => stash('tok-keyword', m));
+
+        // Numbers
+        out = out.replace(/\b(\d+(?:\.\d+)?)\b/g, (m) => stash('tok-number', m));
+
+        // Function calls
+        out = out.replace(/\b([a-zA-Z_][a-zA-Z0-9_]*)(?=\s*\()/g, (m) => stash('tok-func', m));
+
+        // Restore tokens
+        out = out.replace(/___ILYA_TOK_(\d+)___/g, (_, idx) => tokens[Number(idx)] || '');
+        return out;
+      }
+
+      const LANG_EXT = {
+        javascript: 'js', js: 'js', typescript: 'ts', ts: 'ts',
+        python: 'py', py: 'py', html: 'html', css: 'css',
+        json: 'json', bash: 'sh', sh: 'sh', shell: 'sh',
+        sql: 'sql', cpp: 'cpp', c: 'c', java: 'java',
+        rust: 'rs', go: 'go', php: 'php', xml: 'xml',
+        yaml: 'yml', yml: 'yml', markdown: 'md', md: 'md',
+        jsx: 'jsx', tsx: 'tsx', swift: 'swift', kotlin: 'kt'
+      };
+
+      const codeStore = new Map();
+
+      function renderMarkdown(rawText, isStreaming = false) {
+        if (!rawText) return isStreaming ? '<span class="stream-cursor"></span>' : '';
+
+        // 1. Extract fenced code blocks safely
+        const blocks = [];
+        let src = String(rawText).replace(/\r\n/g, '\n');
+
+        src = src.replace(/```([a-zA-Z0-9_+\-#]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+          const id = uid('code');
+          const cleanLang = (lang || 'text').trim() || 'text';
+          codeStore.set(id, { code: code.replace(/\n$/, ''), lang: cleanLang });
+          const idx = blocks.length;
+          blocks.push(buildCodeCardHtml(id, cleanLang, code.replace(/\n$/, '')));
+          return `\n\n___ILYA_CODE_BLOCK_${idx}___\n\n`;
+        });
+
+        // Handle unclosed streaming code block smoothly
+        if (isStreaming) {
+          const openIdx = src.indexOf('```');
+          if (openIdx !== -1) {
+            const after = src.slice(openIdx + 3);
+            const nl = after.indexOf('\n');
+            if (nl !== -1) {
+              const lang = after.slice(0, nl).trim() || 'code';
+              const partial = after.slice(nl + 1);
+              const id = uid('code');
+              codeStore.set(id, { code: partial, lang });
+              const idx = blocks.length;
+              blocks.push(buildCodeCardHtml(id, lang, partial, true));
+              src = src.slice(0, openIdx) + `\n\n___ILYA_CODE_BLOCK_${idx}___\n\n`;
+            }
+          }
+        }
+
+        // 2. Escape remaining text
+        src = escapeHtml(src);
+
+        // 3. Inline code
+        const inlineCodes = [];
+        src = src.replace(/`([^`\n]+)`/g, (_, code) => {
+          const idx = inlineCodes.length;
+          inlineCodes.push(`<code class="inline-code">${code}</code>`);
+          return `___ILYA_IC_${idx}___`;
+        });
+
+        // 4. Tables
+        src = src.replace(/(^\|.+\|\n\|[\s:\-|]+\|\n(?:\|.+\|\n?)+)/gm, (tableRaw) => {
+          const rows = tableRaw.trim().split('\n').filter(Boolean);
+          if (rows.length < 2) return tableRaw;
+          const parseRow = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+          const headers = parseRow(rows[0]);
+          const bodyRows = rows.slice(2).map(parseRow);
+          let html = '<div class="table-wrap"><table><thead><tr>';
+          headers.forEach(h => { html += `<th>${formatInline(h)}</th>`; });
+          html += '</tr></thead><tbody>';
+          bodyRows.forEach(cols => {
+            html += '<tr>';
+            cols.forEach(c => { html += `<td>${formatInline(c)}</td>`; });
+            html += '</tr>';
+          });
+          html += '</tbody></table></div>';
+          return `\n\n${html}\n\n`;
+        });
+
+        // 5. Block-level processing
+        const chunks = src.split(/\n{2,}/);
+        const rendered = chunks.map(chunk => {
+          const trimmed = chunk.trim();
+          if (!trimmed) return '';
+          if (/^___ILYA_CODE_BLOCK_\d+___$/.test(trimmed)) return trimmed;
+          if (trimmed.startsWith('<div class="table-wrap">')) return trimmed;
+
+          // Horizontal rule
+          if (/^([-*_]){3,}$/.test(trimmed)) return '<hr />';
+
+          // Headings
+          const hMatch = trimmed.match(/^(#{1,4})\s+([\s\S]+)$/);
+          if (hMatch && !trimmed.includes('\n')) {
+            const lvl = hMatch[1].length;
+            return `<h${lvl}>${formatInline(hMatch[2])}</h${lvl}>`;
+          }
+
+          // Blockquote
+          if (/^&gt;\s?/.test(trimmed)) {
+            const qText = trimmed.split('\n').map(l => l.replace(/^&gt;\s?/, '')).join('<br>');
+            return `<blockquote>${formatInline(qText)}</blockquote>`;
+          }
+
+          // Unordered list
+          const lines = trimmed.split('\n');
+          if (lines.every(l => /^\s*[-*•]\s+/.test(l))) {
+            return '<ul>' + lines.map(l => `<li>${formatInline(l.replace(/^\s*[-*•]\s+/, ''))}</li>`).join('') + '</ul>';
+          }
+
+          // Ordered list
+          if (lines.every(l => /^\s*\d+[.)]\s+/.test(l))) {
+            return '<ol>' + lines.map(l => `<li>${formatInline(l.replace(/^\s*\d+[.)]\s+/, ''))}</li>`).join('') + '</ol>';
+          }
+
+          // Mixed heading + lines
+          if (/^#{1,4}\s+/.test(lines[0])) {
+            const hm = lines[0].match(/^(#{1,4})\s+(.*)$/);
+            const rest = lines.slice(1).join('<br>');
+            return `<h${hm[1].length}>${formatInline(hm[2])}</h${hm[1].length}>${rest ? `<p>${formatInline(rest)}</p>` : ''}`;
+          }
+
+          return `<p>${formatInline(lines.join('<br>'))}</p>`;
+        }).filter(Boolean).join('\n');
+
+        // 6. Restore inline code & code blocks
+        let finalHtml = rendered
+          .replace(/___ILYA_IC_(\d+)___/g, (_, idx) => inlineCodes[Number(idx)] || '')
+          .replace(/___ILYA_CODE_BLOCK_(\d+)___/g, (_, idx) => blocks[Number(idx)] || '');
+
+        if (isStreaming) {
+          finalHtml += '<span class="stream-cursor"></span>';
+        }
+        return finalHtml;
+      }
+
+      function formatInline(text) {
+        return text
+          .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+          .replace(/__([^_\n]+)__/g, '<strong>$1</strong>')
+          .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+          .replace(/~~([^~\n]+)~~/g, '<del class="opacity-65">$1</del>')
+          .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      }
+
+      function buildCodeCardHtml(codeId, lang, rawCode, streaming = false) {
+        const safeLang = escapeHtml(lang);
+        const highlighted = highlightCode(rawCode, lang);
+        const cursor = streaming ? '<span class="stream-cursor"></span>' : '';
+        return `
+          <div class="code-card" data-code-id="${codeId}">
+            <div class="code-header">
+              <div class="flex items-center gap-2">
+                <span class="flex gap-1">
+                  <span class="w-2 h-2 rounded-full bg-[#C6601F]/80"></span>
+                  <span class="w-2 h-2 rounded-full bg-[#7FB3B8]/70"></span>
+                  <span class="w-2 h-2 rounded-full bg-[#EADCC8]/40"></span>
+                </span>
+                <span class="text-[#7FB3B8] font-semibold uppercase tracking-wider text-[10.5px]">${safeLang}</span>
+              </div>
+              <div class="flex items-center gap-2.5 text-[11px]">
+                <button type="button" class="code-wrap-btn text-[#EADCC8]/65 hover:text-[#EADCC8] transition" data-code-id="${codeId}">${escapeHtml(t('wrapBtn'))}</button>
+                <button type="button" class="code-download-btn text-[#EADCC8]/65 hover:text-[#7FB3B8] transition" data-code-id="${codeId}">${escapeHtml(t('downloadBtn'))}</button>
+                <button type="button" class="code-copy-btn text-[#EADCC8] hover:text-[#C6601F] font-semibold transition flex items-center gap-1" data-code-id="${codeId}">
+                  <span>${escapeHtml(t('copyBtn'))}</span>
+                </button>
+              </div>
+            </div>
+            <pre class="code-pre"><code>${highlighted}${cursor}</code></pre>
+          </div>`;
+      }
+
+      // ============================================================
+      // URL / MEDIA ATTACHMENT HELPERS
+      // ============================================================
+      function classifyUrl(url) {
+        const clean = url.split('?')[0].split('#')[0].toLowerCase();
+        if (clean.endsWith('.pdf')) return 'pdf';
+        if (/\.(png|jpe?g|webp|gif|bmp|svg|avif)$/.test(clean)) return 'image';
+        return 'file';
+      }
+
+      function getUrlDisplayName(url) {
+        try {
+          const u = new URL(url);
+          const part = u.pathname.split('/').filter(Boolean).pop();
+          return part ? decodeURIComponent(part).slice(0, 28) : u.hostname;
+        } catch {
+          return url.slice(0, 28);
+        }
+      }
+
+      function addUrlsFromString(raw) {
+        const candidates = String(raw || '')
+          .split(/[\s,\n;]+/)
+          .map(s => s.trim())
+          .filter(Boolean);
+        if (!candidates.length) return;
+
+        let added = 0;
+        let dup = 0;
+        let invalid = 0;
+        let hitLimit = false;
+
+        for (const c of candidates) {
+          if (state.pendingUrls.length >= MAX_FILES) {
+            hitLimit = true;
+            break;
+          }
+          if (!/^https?:\/\/\S+\.\S+/i.test(c)) {
+            invalid++;
+            continue;
+          }
+          if (state.pendingUrls.includes(c)) {
+            dup++;
+            continue;
+          }
+          state.pendingUrls.push(c);
+          added++;
+        }
+
+        if (added > 0) showToast(`${t('addedUrlsToast')} (+${added})`, 'success');
+        if (dup > 0 && added === 0) showToast(t('duplicateUrlToast'), 'info');
+        if (invalid > 0 && added === 0) showToast(t('invalidUrlError'), 'error');
+        if (hitLimit) showToast(t('maxFilesError'), 'error');
+
+        renderAttachments();
+      }
+
+      function renderAttachments() {
+        const count = state.pendingUrls.length;
+        const countText = `${count} / ${MAX_FILES}`;
+        const badge = document.getElementById('fileCountBadge');
+        badge.textContent = countText;
+        badge.style.color = count >= MAX_FILES ? '#ffd0b0' : '#7FB3B8';
+        badge.style.borderColor = count >= MAX_FILES ? 'rgba(198,96,31,0.65)' : 'rgba(127,179,184,0.28)';
+
+        document.getElementById('toolbarFileCount').textContent = `${count}/${MAX_FILES}`;
+        document.getElementById('clearUrlsBtn').classList.toggle('hidden', count === 0);
+
+        const list = document.getElementById('attachedUrlsList');
+        const compactBar = document.getElementById('compactAttachBar');
+
+        if (count === 0) {
+          list.innerHTML = '';
+          compactBar.innerHTML = '';
+          compactBar.classList.add('hidden');
+          return;
+        }
+
+        const chipsHtml = state.pendingUrls.map((url, idx) => {
+          const kind = classifyUrl(url);
+          const name = escapeHtml(getUrlDisplayName(url));
+          const safeUrl = escapeHtml(url);
+          const thumb = kind === 'image'
+            ? `<img src="${safeUrl}" alt="" class="w-8 h-8 rounded-lg object-cover border border-[rgba(127,179,184,0.25)] shrink-0 cursor-pointer preview-img-trigger" data-url="${safeUrl}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span class="hidden w-8 h-8 rounded-lg bg-[#0F3D3E] text-[#7FB3B8] items-center justify-center text-[10px] font-mono shrink-0">IMG</span>`
+            : `<span class="w-8 h-8 rounded-lg flex items-center justify-center text-[9.5px] font-bold font-mono shrink-0 ${kind === 'pdf' ? 'bg-[#C6601F]/25 text-[#ffd2b3] border border-[#C6601F]/45' : 'bg-[#0F3D3E] text-[#7FB3B8] border border-[#7FB3B8]/30'}">${kind === 'pdf' ? 'PDF' : 'URL'}</span>`;
+
+          return `
+            <div class="flex items-center gap-2 ps-1.5 pe-2 py-1 rounded-xl bg-[#0A0F14]/80 border border-[rgba(127,179,184,0.22)] max-w-[230px] group">
+              ${thumb}
+              <div class="min-w-0 flex-1">
+                <div class="text-[11px] text-[#EADCC8] truncate" dir="ltr">${name}</div>
+                <div class="text-[9px] text-[#7FB3B8]/70 font-mono uppercase">${kind}</div>
+              </div>
+              <button type="button" class="remove-url-btn text-[#EADCC8]/45 hover:text-[#C6601F] p-0.5 transition shrink-0" data-idx="${idx}" aria-label="Remove">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </button>
+            </div>`;
+        }).join('');
+
+        list.innerHTML = chipsHtml;
+
+        if (!state.attachDrawerOpen) {
+          compactBar.classList.remove('hidden');
+          compactBar.classList.add('flex');
+          compactBar.innerHTML = state.pendingUrls.map((url, idx) => {
+            const kind = classifyUrl(url);
+            const name = escapeHtml(getUrlDisplayName(url));
+            return `
+              <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#0F3D3E]/55 border border-[rgba(127,179,184,0.22)] text-[11px] text-[#EADCC8] max-w-[170px]">
+                <span class="text-[9px] font-mono uppercase font-bold ${kind === 'pdf' ? 'text-[#f2a876]' : 'text-[#7FB3B8]'}">${kind}</span>
+                <span class="truncate" dir="ltr">${name}</span>
+                <button type="button" class="remove-url-btn hover:text-[#C6601F]" data-idx="${idx}">×</button>
+              </span>`;
+          }).join('');
+        } else {
+          compactBar.classList.add('hidden');
+          compactBar.classList.remove('flex');
+        }
+      }
+
+      // ============================================================
+      // API STREAMING CLIENT (POST https://api.dark.ps/llm/vl)
+      // ============================================================
+      function buildPayload(userPrompt, fileUrls, chat) {
+        let finalPrompt = userPrompt;
+        if (state.settings.includeContext && chat && chat.messages.length > 0) {
+          // Exclude the trailing user message we just pushed if present
+          const prior = chat.messages
+            .filter(m => !m.error && m.content)
+            .slice(0, -1)
+            .slice(-state.settings.contextTurns);
+
+          if (prior.length > 0) {
+            const historyLines = prior.map(m => {
+              const role = m.role === 'user' ? 'User' : 'Assistant';
+              const snippet = m.content.length > 1800 ? m.content.slice(0, 1800) + '...' : m.content;
+              return `${role}: ${snippet}`;
+            }).join('\n\n');
+            finalPrompt = `[Conversation Context]\n${historyLines}\n\n[Current User Message]\n${userPrompt}`;
+          }
+        }
+
+        const payload = {
+          prompt: finalPrompt,
+          system: state.settings.systemPrompt || PERSONAS[0].system,
+          file_urls: (fileUrls || []).slice(0, MAX_FILES)
+        };
+        lastRequestPayload = payload;
+        return payload;
+      }
+
+      function extractChunkText(rawLine) {
+        if (!rawLine) return '';
+        let trimmed = rawLine.trim();
+        if (!trimmed) return '';
+        if (trimmed === '[DONE]' || trimmed === 'data: [DONE]') return '';
+        if (trimmed.startsWith('data:')) {
+          trimmed = trimmed.slice(5).trim();
+          if (!trimmed || trimmed === '[DONE]') return '';
+        }
+        if (trimmed.startsWith('{')) {
+          try {
+            const obj = JSON.parse(trimmed);
+            if (obj?.choices?.[0]?.delta?.content != null) return String(obj.choices[0].delta.content);
+            if (obj?.choices?.[0]?.message?.content != null) return String(obj.choices[0].message.content);
+            if (typeof obj.delta === 'string') return obj.delta;
+            if (typeof obj.text === 'string') return obj.text;
+            if (typeof obj.content === 'string') return obj.content;
+            if (typeof obj.response === 'string') return obj.response;
+            if (typeof obj.message === 'string') return obj.message;
+            if (typeof obj.output === 'string') return obj.output;
+            return '';
+          } catch {
+            // Fall through and return raw text if not valid JSON
+          }
+        }
+        return rawLine;
+      }
+
+      function buildCurlCommand(payload) {
+        const endpoint = state.settings.endpoint || DEFAULT_ENDPOINT;
+        const jsonBody = JSON.stringify(payload || {
+          prompt: state.lang === 'ar' ? 'مرحباً Ilya AI!' : 'Hello Ilya AI!',
+          system: state.settings.systemPrompt || PERSONAS[0].system,
+          file_urls: state.pendingUrls.slice(0, MAX_FILES)
+        }, null, 2).replace(/'/g, "'\\''");
+
+        return `curl -N "${endpoint}" \\\n  -X POST \\\n  -H "Content-Type: application/json" \\\n  -d '${jsonBody}'`;
+      }
+
+      async function sendMessage(overrideText = null, overrideUrls = null, isRetry = false) {
+        if (isGenerating) return;
+        const input = document.getElementById('promptInput');
+        const text = overrideText !== null ? String(overrideText).trim() : input.value.trim();
+        const urls = overrideUrls !== null ? [...overrideUrls].slice(0, MAX_FILES) : [...state.pendingUrls];
+
+        if (!text && urls.length === 0) return;
+
+        let chat = getActiveChat();
+        if (!chat) chat = createNewChat(true);
+
+        if (!isRetry) {
+          const userMsg = {
+            id: uid('msg'),
+            role: 'user',
+            content: text || (state.lang === 'ar' ? 'حلل هذه الملفات المرفقة.' : 'Analyze these attached files.'),
+            file_urls: urls,
+            createdAt: Date.now()
+          };
+          chat.messages.push(userMsg);
+
+          // Update chat title automatically from first prompt
+          if (chat.messages.length === 1) {
+            const titleSeed = text || getUrlDisplayName(urls[0] || '');
+            chat.title = titleSeed.slice(0, 44) + (titleSeed.length > 44 ? '…' : '');
+          }
+          chat.updatedAt = Date.now();
+
+          if (overrideText === null) {
+            input.value = '';
+            autoResizeTextarea();
+            updateCharCounter();
+          }
+          if (overrideUrls === null) {
+            state.pendingUrls = [];
+            state.attachDrawerOpen = false;
+            document.getElementById('attachmentDrawer').classList.add('hidden');
+            renderAttachments();
+          }
+        }
+
+        const aiMsg = {
+          id: uid('msg'),
+          role: 'assistant',
+          content: '',
+          createdAt: Date.now(),
+          streaming: true,
+          durationMs: 0,
+          error: null,
+          stopped: false
+        };
+        chat.messages.push(aiMsg);
+        saveState();
+        renderSidebar();
+        renderMessages();
+        scrollToBottom(true);
+
+        const endpoint = (state.settings.endpoint || DEFAULT_ENDPOINT).trim();
+        const lastUser = chat.messages.slice(0, -1).reverse().find(m => m.role === 'user');
+        const payload = buildPayload(lastUser ? lastUser.content : text, lastUser ? lastUser.file_urls : urls, {
+          ...chat,
+          messages: chat.messages.slice(0, -1)
+        });
+
+        setGeneratingUI(true);
+        playTone('send');
+
+        const startTime = performance.now();
+        activeAbortController = new AbortController();
+
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'text/event-stream, text/plain, application/json, */*'
+            },
+            body: JSON.stringify(payload),
+            signal: activeAbortController.signal
+          });
+
+          if (!response.ok) {
+            let errBody = '';
+            try { errBody = (await response.text()).slice(0, 260); } catch {}
+            throw new Error(`HTTP ${response.status} ${response.statusText}${errBody ? ` — ${errBody}` : ''}`);
+          }
+
+          if (state.settings.stream && response.body && typeof response.body.getReader === 'function') {
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder('utf-8');
+            let buffer = '';
+            let rawAccum = '';
+            let detectedStructured = false;
+
+            while (true) {
+              const { value, done } = await reader.read();
+              if (done) break;
+              const chunk = decoder.decode(value, { stream: true });
+              rawAccum += chunk;
+
+              // Detect SSE/NDJSON vs raw plain-text stream
+              if (chunk.includes('data:') || (chunk.trim().startsWith('{') && chunk.includes('}'))) {
+                detectedStructured = true;
+              }
+
+              if (detectedStructured) {
+                buffer += chunk;
+                const lines = buffer.split('\n');
+                buffer = lines.pop() || '';
+                let addedAny = false;
+                for (const line of lines) {
+                  const piece = extractChunkText(line);
+                  if (piece) {
+                    aiMsg.content += piece;
+                    addedAny = true;
+                  }
+                }
+                if (addedAny) {
+                  updateStreamingMessageDOM(aiMsg);
+                }
+              } else {
+                aiMsg.content = rawAccum;
+                updateStreamingMessageDOM(aiMsg);
+              }
+            }
+
+            if (detectedStructured && buffer.trim()) {
+              const tail = extractChunkText(buffer);
+              if (tail) aiMsg.content += tail;
+            }
+            // Fallback if structured parsing stripped everything
+            if (!aiMsg.content.trim() && rawAccum.trim()) {
+              try {
+                const parsed = JSON.parse(rawAccum.trim());
+                aiMsg.content = parsed?.response || parsed?.content || parsed?.text || parsed?.message || parsed?.choices?.[0]?.message?.content || rawAccum;
+              } catch {
+                aiMsg.content = rawAccum;
+              }
+            }
+          } else {
+            const textBody = await response.text();
+            try {
+              const parsed = JSON.parse(textBody);
+              aiMsg.content = parsed?.response || parsed?.content || parsed?.text || parsed?.message || parsed?.choices?.[0]?.message?.content || textBody;
+            } catch {
+              aiMsg.content = textBody;
+            }
+          }
+
+          aiMsg.durationMs = Math.max(100, Math.round(performance.now() - startTime));
+          aiMsg.streaming = false;
+          chat.updatedAt = Date.now();
+          playTone('done');
+        } catch (err) {
+          aiMsg.streaming = false;
+          aiMsg.durationMs = Math.max(100, Math.round(performance.now() - startTime));
+          if (err && err.name === 'AbortError') {
+            aiMsg.stopped = true;
+            if (!aiMsg.content.trim()) {
+              aiMsg.content = `*${t('stoppedLabel')}*`;
+            }
+          } else {
+            aiMsg.error = err?.message || String(err);
+            playTone('error');
+          }
+        } finally {
+          activeAbortController = null;
+          setGeneratingUI(false);
+          saveState();
+          renderMessages();
+          scrollToBottom(false);
+        }
+      }
+
+      function updateStreamingMessageDOM(aiMsg) {
+        const bodyEl = document.getElementById(`msg-body-${aiMsg.id}`);
+        if (!bodyEl) {
+          renderMessages();
+          return;
+        }
+        bodyEl.innerHTML = renderMarkdown(aiMsg.content, true);
+        // Smart auto-scroll if near bottom
+        const vp = document.getElementById('messagesViewport');
+        if (vp.scrollHeight - vp.scrollTop - vp.clientHeight < 180) {
+          vp.scrollTop = vp.scrollHeight;
+        }
+      }
+
+      function setGeneratingUI(active) {
+        isGenerating = active;
+        document.getElementById('stopBtn').classList.toggle('hidden', !active);
+        document.getElementById('sendBtn').classList.toggle('hidden', active);
+        const dot = document.getElementById('statusDot');
+        if (active) {
+          dot.style.background = '#C6601F';
+          dot.style.boxShadow = '0 0 10px #C6601F';
+        } else {
+          dot.style.background = '#7FB3B8';
+          dot.style.boxShadow = 'none';
+        }
+      }
+
+      // ============================================================
+      // RENDERING: SIDEBAR, MESSAGES, WELCOME, SETTINGS
+      // ============================================================
+      function renderSidebar() {
+        const container = document.getElementById('chatListContainer');
+        const query = (document.getElementById('chatSearchInput').value || '').trim().toLowerCase();
+
+        let filtered = state.chats.filter(c => {
+          if (!query) return true;
+          if ((c.title || '').toLowerCase().includes(query)) return true;
+          return (c.messages || []).some(m => (m.content || '').toLowerCase().includes(query));
+        });
+
+        filtered.sort((a, b) => (Number(b.pinned) - Number(a.pinned)) || (b.updatedAt - a.updatedAt));
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="text-center py-8 px-3 text-[11.5px] text-[#EADCC8]/45">${escapeHtml(query ? t('noChatsFound') : t('emptyChatsHint'))}</div>`;
+          return;
+        }
+
+        const pinned = filtered.filter(c => c.pinned);
+        const recent = filtered.filter(c => !c.pinned);
+
+        const renderItem = (chat) => {
+          const isActive = chat.id === state.activeChatId;
+          const msgCount = (chat.messages || []).length;
+          return `
+            <div class="chat-item ${isActive ? 'active' : ''} group rounded-xl px-2.5 py-2 cursor-pointer flex items-center gap-2" data-chat-id="${chat.id}">
+              <svg class="shrink-0 ${isActive ? 'text-[#C6601F]' : 'text-[#7FB3B8]/65'}" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-medium text-[#EADCC8] truncate">${escapeHtml(chat.title || t('newChat'))}</div>
+                <div class="text-[9.5px] text-[#7FB3B8]/60 font-mono">${msgCount} ${state.lang === 'ar' ? 'رسالة' : 'msg'}</div>
+              </div>
+              <div class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition shrink-0">
+                <button type="button" class="pin-chat-btn p-1 rounded hover:bg-white/10 ${chat.pinned ? 'text-[#C6601F]' : 'text-[#EADCC8]/50'}" data-chat-id="${chat.id}" title="Pin">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="${chat.pinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                </button>
+                <button type="button" class="rename-chat-btn p-1 rounded hover:bg-white/10 text-[#EADCC8]/55 hover:text-[#EADCC8]" data-chat-id="${chat.id}" title="Rename">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </button>
+                <button type="button" class="delete-chat-btn p-1 rounded hover:bg-[#C6601F]/25 text-[#EADCC8]/55 hover:text-[#ffbfa0]" data-chat-id="${chat.id}" title="Delete">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                </button>
+              </div>
+            </div>`;
+        };
+
+        let html = '';
+        if (pinned.length) {
+          html += `<div class="px-2 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#C6601F]/90">${escapeHtml(t('pinnedHeader'))}</div>`;
+          html += pinned.map(renderItem).join('');
+        }
+        if (recent.length) {
+          html += `<div class="px-2 pt-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#7FB3B8]/70">${escapeHtml(t('recentHeader'))}</div>`;
+          html += recent.map(renderItem).join('');
+        }
+        container.innerHTML = html;
+
+        const activeChat = getActiveChat();
+        document.getElementById('activeChatTitle').textContent = activeChat ? activeChat.title : t('newChat');
+      }
+
+      function starterIconSvg(name) {
+        if (name === 'code') return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`;
+        if (name === 'vision') return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+        if (name === 'arch') return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`;
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`;
+      }
+
+      function renderWelcome() {
+        const starters = I18N[state.lang].starters;
+        return `
+          <div class="pt-6 sm:pt-12 pb-4 flex flex-col items-center text-center anim-in">
+            <!-- Signature Emblem -->
+            <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 border border-[rgba(198,96,31,0.48)] relative" style="background: linear-gradient(145deg, #0F3D3E 0%, #0A0F14 100%); box-shadow: 0 14px 40px rgba(0,0,0,0.48), 0 0 42px rgba(198,96,31,0.22);">
+              <svg width="36" height="36" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 2L24.5 8V20L14 26L3.5 20V8L14 2Z" stroke="#7FB3B8" stroke-width="1.25" stroke-opacity="0.8"/>
+                <path d="M14 5.8L16.5 11.5L22.2 14L16.5 16.5L14 22.2L11.5 16.5L5.8 14L11.5 11.5L14 5.8Z" fill="#C6601F"/>
+                <circle cx="14" cy="14" r="2.7" fill="#EADCC8"/>
+              </svg>
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-medium mb-3 bg-[rgba(15,61,62,0.5)] border border-[rgba(127,179,184,0.24)] text-[#7FB3B8]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#C6601F]"></span>
+              <span>${escapeHtml(t('welcomeEyebrow'))}</span>
+            </div>
+
+            <h2 class="editorial-title text-3xl sm:text-5xl font-bold text-[#EADCC8] mb-3 tracking-tight">${escapeHtml(t('welcomeTitle'))}</h2>
+            <p class="text-xs sm:text-sm text-[#EADCC8]/72 max-w-xl leading-relaxed mb-7">${escapeHtml(t('welcomeDesc'))}</p>
+
+            <!-- Color Identity Signature Bar (Minimalist nod to palette) -->
+            <div class="flex items-center gap-1.5 mb-7" aria-hidden="true">
+              <span class="w-8 h-1 rounded-full bg-[#0F3D3E]"></span>
+              <span class="w-8 h-1 rounded-full bg-[#2E6F73]"></span>
+              <span class="w-8 h-1 rounded-full bg-[#7FB3B8]"></span>
+              <span class="w-8 h-1 rounded-full bg-[#EADCC8]"></span>
+              <span class="w-10 h-1 rounded-full bg-[#C6601F]"></span>
+            </div>
+
+            <!-- Starter Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl text-start">
+              ${starters.map((s, idx) => `
+                <button type="button" class="starter-card rounded-2xl p-4 text-start group cursor-pointer" data-starter-idx="${idx}">
+                  <div class="flex items-start gap-3">
+                    <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-[rgba(198,96,31,0.16)] border border-[rgba(198,96,31,0.32)] text-[#f2b58b] group-hover:bg-[#C6601F] group-hover:text-[#fff7ee] transition">
+                      ${starterIconSvg(s.icon)}
+                    </span>
+                    <div class="min-w-0">
+                      <div class="text-xs sm:text-[13.5px] font-bold text-[#EADCC8] mb-1">${escapeHtml(s.title)}</div>
+                      <div class="text-[11.5px] text-[#7FB3B8]/85 leading-snug">${escapeHtml(s.desc)}</div>
+                    </div>
+                  </div>
+                </button>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      function renderMessages() {
+        const inner = document.getElementById('messagesInner');
+        const chat = getActiveChat();
+
+        if (!chat || !chat.messages || chat.messages.length === 0) {
+          inner.innerHTML = renderWelcome();
+          return;
+        }
+
+        const html = chat.messages.map((msg, idx) => {
+          const isUser = msg.role === 'user';
+          const timeStr = new Date(msg.createdAt || Date.now()).toLocaleTimeString(state.lang === 'ar' ? 'ar-IQ' : 'en-US', {
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+
+          if (isUser) {
+            const mediaStrip = (msg.file_urls && msg.file_urls.length)
+              ? `<div class="flex flex-wrap gap-2 mb-2.5">
+                  ${msg.file_urls.map(u => {
+                    const kind = classifyUrl(u);
+                    const safeU = escapeHtml(u);
+                    const name = escapeHtml(getUrlDisplayName(u));
+                    if (kind === 'image') {
+                      return `<img src="${safeU}" alt="${name}" class="h-24 w-24 sm:h-28 sm:w-28 object-cover rounded-xl border border-[rgba(127,179,184,0.32)] cursor-pointer hover:border-[#C6601F] transition preview-img-trigger" data-url="${safeU}" onerror="this.outerHTML='<a href=\\'${safeU}\\' target=\\'_blank\\' class=\\'px-2.5 py-1.5 rounded-lg bg-black/30 text-[11px] text-[#7FB3B8] font-mono border border-[#7FB3B8]/25\\'>IMG: ${name}</a>'" />`;
+                    }
+                    return `<a href="${safeU}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#0A0F14]/70 border border-[rgba(198,96,31,0.4)] text-[11px] text-[#EADCC8] hover:border-[#C6601F] transition"><span class="font-mono font-bold text-[#f2a876] uppercase">${kind}</span><span class="truncate max-w-[140px]" dir="ltr">${name}</span></a>`;
+                  }).join('')}
+                </div>`
+              : '';
+
+            return `
+              <div class="flex flex-col items-end anim-in group">
+                <div class="flex items-center gap-2 mb-1 px-1 text-[10.5px] text-[#EADCC8]/45">
+                  <span>${timeStr}</span>
+                  <span class="font-bold text-[#7FB3B8]">${escapeHtml(t('youLabel'))}</span>
+                </div>
+                <div class="msg-user max-w-[90%] sm:max-w-[78%] rounded-2xl rounded-se-sm px-4 py-3">
+                  ${mediaStrip}
+                  <div class="whitespace-pre-wrap leading-relaxed">${escapeHtml(msg.content)}</div>
+                </div>
+                <div class="flex items-center gap-1 mt-1 px-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition">
+                  <button type="button" class="copy-msg-btn btn-ghost px-2 py-1 rounded-md text-[10.5px] flex items-center gap-1" data-msg-id="${msg.id}">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span>${escapeHtml(t('copyBtn'))}</span>
+                  </button>
+                  <button type="button" class="edit-msg-btn btn-ghost px-2 py-1 rounded-md text-[10.5px] flex items-center gap-1" data-msg-id="${msg.id}">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    <span>${escapeHtml(t('editBtn'))}</span>
+                  </button>
+                </div>
+              </div>`;
+          }
+
+          // Assistant message
+          const wordCount = (msg.content || '').trim().split(/\s+/).filter(Boolean).length;
+          const durSec = msg.durationMs ? (msg.durationMs / 1000).toFixed(1) : null;
+          const isLastAi = idx === chat.messages.length - 1;
+
+          let bodyContent = '';
+          if (msg.error) {
+            bodyContent = `
+              <div class="rounded-2xl p-4 border border-[rgba(198,96,31,0.52)] bg-[rgba(198,96,31,0.10)]">
+                <div class="flex items-center gap-2 text-[#ffbfa0] font-bold text-xs mb-1.5">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span>${escapeHtml(t('errorTitle'))}</span>
+                </div>
+                <div class="text-[11px] font-mono text-[#EADCC8]/85 bg-black/30 rounded-lg p-2.5 mb-2 break-all" dir="ltr">${escapeHtml(msg.error)}</div>
+                <p class="text-[11.5px] text-[#EADCC8]/72 leading-relaxed mb-3">${escapeHtml(t('errorHint'))}</p>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="retry-msg-btn btn-copper px-3 py-1.5 rounded-lg text-[11px] font-bold">${escapeHtml(t('retryBtn'))}</button>
+                  <button type="button" class="open-curl-inline-btn btn-pill px-3 py-1.5 rounded-lg text-[11px]">cURL</button>
+                </div>
+              </div>`;
+          } else if (msg.streaming && !msg.content) {
+            bodyContent = `
+              <div class="flex items-center gap-2 py-2">
+                <span class="thinking-dot"></span>
+                <span class="thinking-dot"></span>
+                <span class="thinking-dot"></span>
+                <span class="text-xs text-[#7FB3B8] ms-1">${state.lang === 'ar' ? 'يفكر Ilya AI...' : 'Ilya AI is thinking...'}</span>
+              </div>`;
+          } else {
+            bodyContent = renderMarkdown(msg.content, Boolean(msg.streaming));
+          }
+
+          return `
+            <div class="flex items-start gap-3 anim-in group">
+              <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-1 border border-[rgba(198,96,31,0.4)]" style="background: linear-gradient(145deg, #0F3D3E, #0A0F14);">
+                <svg width="18" height="18" viewBox="0 0 28 28" fill="none">
+                  <path d="M14 5L16.4 11.6L23 14L16.4 16.4L14 23L11.6 16.4L5 14L11.6 11.6L14 5Z" fill="#C6601F"/>
+                  <circle cx="14" cy="14" r="2.6" fill="#EADCC8"/>
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 mb-1 text-[10.5px]">
+                  <span class="brand-serif font-bold text-sm text-[#EADCC8]">Ilya AI</span>
+                  <span class="text-[#7FB3B8]/65">${timeStr}</span>
+                  ${durSec ? `<span class="text-[#7FB3B8]/65 font-mono">• ${durSec}${t('secLabel')}</span>` : ''}
+                  ${wordCount > 0 && !msg.streaming && !msg.error ? `<span class="text-[#EADCC8]/40 font-mono hidden sm:inline">• ${wordCount} ${t('wordsLabel')}</span>` : ''}
+                </div>
+                <div id="msg-body-${msg.id}" class="msg-ai-body">${bodyContent}</div>
+                ${!msg.streaming && !msg.error ? `
+                  <div class="flex flex-wrap items-center gap-1 mt-2 opacity-75 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition">
+                    <button type="button" class="copy-msg-btn btn-ghost px-2 py-1 rounded-md text-[10.5px] flex items-center gap-1" data-msg-id="${msg.id}">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <span>${escapeHtml(t('copyBtn'))}</span>
+                    </button>
+                    <button type="button" class="speak-msg-btn btn-ghost px-2 py-1 rounded-md text-[10.5px] flex items-center gap-1" data-msg-id="${msg.id}">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                      <span>${escapeHtml(speakingMsgId === msg.id ? t('stopListenBtn') : t('listenBtn'))}</span>
+                    </button>
+                    ${isLastAi ? `
+                      <button type="button" class="retry-msg-btn btn-ghost px-2 py-1 rounded-md text-[10.5px] flex items-center gap-1">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                        <span>${escapeHtml(t('regenerateBtn'))}</span>
+                      </button>` : ''}
+                  </div>` : ''}
+              </div>
+            </div>`;
+        }).join('');
+
+        inner.innerHTML = html;
+      }
+
+      function populatePersonas() {
+        const sel = document.getElementById('personaSelect');
+        sel.innerHTML = PERSONAS.map(p =>
+          `<option value="${p.id}" ${state.settings.personaId === p.id ? 'selected' : ''}>${escapeHtml(state.lang === 'ar' ? p.ar : p.en)}</option>`
+        ).join('');
+
+        const grid = document.getElementById('settingsPersonaGrid');
+        grid.innerHTML = PERSONAS.map(p => `
+          <button type="button" class="persona-preset-btn btn-pill rounded-xl p-2 text-start text-[11px] font-semibold ${state.settings.personaId === p.id ? 'active' : ''}" data-persona-id="${p.id}">
+            ${escapeHtml(state.lang === 'ar' ? p.ar : p.en)}
+          </button>`).join('');
+      }
+
+      function applyLanguage() {
+        const pack = I18N[state.lang];
+        document.documentElement.lang = pack.lang;
+        document.documentElement.dir = pack.dir;
+        document.documentElement.style.setProperty('--chat-font-size', state.settings.fontSize || '15px');
+        document.title = state.lang === 'ar'
+          ? 'Ilya AI — استوديو الذكاء الاصطناعي متعدد الوسائط'
+          : 'Ilya AI — Multimodal Vision Studio';
+
+        document.getElementById('langToggleLabel').textContent = pack.langToggle;
+        document.getElementById('brandSub').textContent = pack.brandSub;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (pack[key]) el.textContent = pack[key];
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (pack[key]) el.setAttribute('placeholder', pack[key]);
+        });
+        document.querySelectorAll('[data-i18n-title]').forEach(el => {
+          const key = el.getAttribute('data-i18n-title');
+          if (pack[key]) el.setAttribute('title', pack[key]);
+        });
+
+        // Flip send arrow gracefully in RTL
+        const arrow = document.getElementById('sendArrowIcon');
+        arrow.style.transform = pack.dir === 'rtl' ? 'scaleX(-1)' : 'none';
+
+        updateSoundIcons();
+        updateContextButton();
+        populatePersonas();
+        renderSidebar();
+        renderMessages();
+        renderAttachments();
+      }
+
+      function updateSoundIcons() {
+        document.getElementById('soundIconOn').classList.toggle('hidden', !state.settings.sound);
+        document.getElementById('soundIconOff').classList.toggle('hidden', Boolean(state.settings.sound));
+      }
+
+      function updateContextButton() {
+        document.getElementById('contextToggleBtn').classList.toggle('active', Boolean(state.settings.includeContext));
+      }
+
+      function scrollToBottom(instant = false) {
+        const vp = document.getElementById('messagesViewport');
+        vp.scrollTo({ top: vp.scrollHeight, behavior: instant ? 'auto' : 'smooth' });
+      }
+
+      function autoResizeTextarea() {
+        const ta = document.getElementById('promptInput');
+        ta.style.height = 'auto';
+        ta.style.height = Math.min(ta.scrollHeight, 190) + 'px';
+      }
+
+      function updateCharCounter() {
+        const len = document.getElementById('promptInput').value.length;
+        document.getElementById('charCounter').textContent = String(len);
+      }
+
+      function toggleSidebar(forceOpen = null) {
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+        const isMobile = window.innerWidth <= 900;
+        if (isMobile) {
+          const open = forceOpen !== null ? forceOpen : !sidebar.classList.contains('open');
+          sidebar.classList.toggle('open', open);
+          backdrop.classList.toggle('hidden', !open);
+        } else {
+          sidebar.classList.toggle('collapsed');
+        }
+      }
+
+      function exportActiveChatMarkdown() {
+        const chat = getActiveChat();
+        if (!chat || !chat.messages.length) {
+          showToast(state.lang === 'ar' ? 'لا توجد رسائل لتصديرها' : 'No messages to export', 'info');
+          return;
+        }
+        let md = `# ${chat.title}\n\n`;
+        md += `*Exported from Ilya AI (https://ilya3.pages.dev/) — ${new Date().toLocaleString()}*\n\n---\n\n`;
+        chat.messages.forEach(m => {
+          md += `### ${m.role === 'user' ? 'User' : 'Ilya AI'}\n\n`;
+          if (m.file_urls?.length) {
+            md += `Attached URLs:\n` + m.file_urls.map(u => `- ${u}`).join('\n') + `\n\n`;
+          }
+          md += `${m.content}\n\n`;
+        });
+        downloadFile(`ilya-ai-${chat.id}.md`, md, 'text/markdown;charset=utf-8');
+        showToast(t('chatExported'), 'success');
+      }
+
+      function downloadFile(filename, content, mime = 'text/plain;charset=utf-8') {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      // ============================================================
+      // EVENT LISTENERS
+      // ============================================================
+      function bindEvents() {
+        // Sidebar toggle
+        document.getElementById('toggleSidebarBtn').addEventListener('click', () => toggleSidebar());
+        document.getElementById('closeSidebarMobile').addEventListener('click', () => toggleSidebar(false));
+        document.getElementById('sidebarBackdrop').addEventListener('click', () => toggleSidebar(false));
+
+        // New chat
+        document.getElementById('newChatBtn').addEventListener('click', () => {
+          createNewChat(true);
+          renderSidebar();
+          renderMessages();
+          if (window.innerWidth <= 900) toggleSidebar(false);
+          document.getElementById('promptInput').focus();
+        });
+
+        // Search chats
+        document.getElementById('chatSearchInput').addEventListener('input', renderSidebar);
+
+        // Chat list delegation
+        document.getElementById('chatListContainer').addEventListener('click', async (e) => {
+          const pinBtn = e.target.closest('.pin-chat-btn');
+          const renameBtn = e.target.closest('.rename-chat-btn');
+          const delBtn = e.target.closest('.delete-chat-btn');
+          const row = e.target.closest('.chat-item');
+
+          if (pinBtn) {
+            e.stopPropagation();
+            const c = state.chats.find(x => x.id === pinBtn.dataset.chatId);
+            if (c) { c.pinned = !c.pinned; saveState(); renderSidebar(); }
+            return;
+          }
+          if (renameBtn) {
+            e.stopPropagation();
+            const c = state.chats.find(x => x.id === renameBtn.dataset.chatId);
+            if (!c) return;
+            const newName = await openDialog({
+              title: t('renameChat'),
+              mode: 'input',
+              defaultValue: c.title,
+              placeholder: t('renamePlaceholder')
+            });
+            if (newName && newName.trim()) {
+              c.title = newName.trim().slice(0, 80);
+              saveState();
+              renderSidebar();
+            }
+            return;
+          }
+          if (delBtn) {
+            e.stopPropagation();
+            const id = delBtn.dataset.chatId;
+            const ok = await openDialog({
+              title: t('deleteChatTitle'),
+              body: t('deleteChatMsg'),
+              mode: 'confirm'
+            });
+            if (!ok) return;
+            state.chats = state.chats.filter(x => x.id !== id);
+            if (state.activeChatId === id) {
+              state.activeChatId = state.chats[0]?.id || null;
+            }
+            saveState();
+            renderSidebar();
+            renderMessages();
+            return;
+          }
+          if (row) {
+            state.activeChatId = row.dataset.chatId;
+            saveState();
+            renderSidebar();
+            renderMessages();
+            scrollToBottom(true);
+            if (window.innerWidth <= 900) toggleSidebar(false);
+          }
+        });
+
+        // Messages viewport delegation (starters, copy, edit, retry, code blocks, lightbox)
+        document.getElementById('messagesInner').addEventListener('click', async (e) => {
+          const starter = e.target.closest('.starter-card');
+          if (starter) {
+            const idx = Number(starter.dataset.starterIdx);
+            const item = I18N[state.lang].starters[idx];
+            if (!item) return;
+            const ta = document.getElementById('promptInput');
+            ta.value = item.prompt;
+            autoResizeTextarea();
+            updateCharCounter();
+            if (item.openAttach) {
+              state.attachDrawerOpen = true;
+              document.getElementById('attachmentDrawer').classList.remove('hidden');
+              renderAttachments();
+              document.getElementById('fileUrlInput').focus();
+            } else {
+              ta.focus();
+            }
+            return;
+          }
+
+          const previewImg = e.target.closest('.preview-img-trigger');
+          if (previewImg) {
+            const url = previewImg.dataset.url;
+            document.getElementById('lightboxImg').src = url;
+            const link = document.getElementById('lightboxLink');
+            link.href = url;
+            link.textContent = url;
+            document.getElementById('lightboxModal').classList.remove('hidden');
+            return;
+          }
+
+          const copyCodeBtn = e.target.closest('.code-copy-btn');
+          if (copyCodeBtn) {
+            const entry = codeStore.get(copyCodeBtn.dataset.codeId);
+            if (entry) {
+              await copyText(entry.code);
+              const span = copyCodeBtn.querySelector('span');
+              if (span) {
+                span.textContent = t('copied');
+                setTimeout(() => { span.textContent = t('copyBtn'); }, 1500);
+              }
+            }
+            return;
+          }
+
+          const wrapBtn = e.target.closest('.code-wrap-btn');
+          if (wrapBtn) {
+            const card = wrapBtn.closest('.code-card');
+            const pre = card?.querySelector('.code-pre');
+            if (pre) pre.classList.toggle('wrap-lines');
+            return;
+          }
+
+          const dlBtn = e.target.closest('.code-download-btn');
+          if (dlBtn) {
+            const entry = codeStore.get(dlBtn.dataset.codeId);
+            if (entry) {
+              const ext = LANG_EXT[entry.lang.toLowerCase()] || 'txt';
+              downloadFile(`ilya-snippet.${ext}`, entry.code);
+            }
+            return;
+          }
+
+          const copyMsgBtn = e.target.closest('.copy-msg-btn');
+          if (copyMsgBtn) {
+            const chat = getActiveChat();
+            const msg = chat?.messages.find(m => m.id === copyMsgBtn.dataset.msgId);
+            if (msg) {
+              await copyText(msg.content);
+              showToast(t('copied'), 'success');
+            }
+            return;
+          }
+
+          const editBtn = e.target.closest('.edit-msg-btn');
+          if (editBtn && !isGenerating) {
+            const chat = getActiveChat();
+            const msgIdx = chat?.messages.findIndex(m => m.id === editBtn.dataset.msgId);
+            if (msgIdx == null || msgIdx < 0) return;
+            const orig = chat.messages[msgIdx];
+            const edited = await openDialog({
+              title: t('editMessageTitle'),
+              mode: 'textarea',
+              defaultValue: orig.content
+            });
+            if (edited && edited.trim()) {
+              chat.messages = chat.messages.slice(0, msgIdx);
+              saveState();
+              sendMessage(edited.trim(), orig.file_urls || [], false);
+            }
+            return;
+          }
+
+          const retryBtn = e.target.closest('.retry-msg-btn');
+          if (retryBtn && !isGenerating) {
+            const chat = getActiveChat();
+            if (!chat || !chat.messages.length) return;
+            if (chat.messages[chat.messages.length - 1].role === 'assistant') {
+              chat.messages.pop();
+            }
+            saveState();
+            sendMessage('', [], true);
+            return;
+          }
+
+          const speakBtn = e.target.closest('.speak-msg-btn');
+          if (speakBtn) {
+            const chat = getActiveChat();
+            const msg = chat?.messages.find(m => m.id === speakBtn.dataset.msgId);
+            if (!msg || !('speechSynthesis' in window)) return;
+            if (speakingMsgId === msg.id) {
+              window.speechSynthesis.cancel();
+              speakingMsgId = null;
+              renderMessages();
+              return;
+            }
+            window.speechSynthesis.cancel();
+            const clean = msg.content.replace(/```[\s\S]*?```/g, ' ').replace(/[#*_`>~]/g, '');
+            const utter = new SpeechSynthesisUtterance(clean);
+            utter.lang = /[\u0600-\u06FF]/.test(clean) ? 'ar-SA' : 'en-US';
+            speakingMsgId = msg.id;
+            utter.onend = () => { speakingMsgId = null; renderMessages(); };
+            utter.onerror = () => { speakingMsgId = null; renderMessages(); };
+            window.speechSynthesis.speak(utter);
+            renderMessages();
+            return;
+          }
+
+          if (e.target.closest('.open-curl-inline-btn')) {
+            document.getElementById('curlPreviewCode').innerHTML = highlightCode(buildCurlCommand(lastRequestPayload), 'bash');
+            document.getElementById('curlModal').classList.remove('hidden');
+          }
+        });
+
+        // Attachment Drawer events
+        document.getElementById('toggleAttachBtn').addEventListener('click', () => {
+          state.attachDrawerOpen = !state.attachDrawerOpen;
+          document.getElementById('attachmentDrawer').classList.toggle('hidden', !state.attachDrawerOpen);
+          renderAttachments();
+          if (state.attachDrawerOpen) document.getElementById('fileUrlInput').focus();
+        });
+        document.getElementById('closeAttachBtn').addEventListener('click', () => {
+          state.attachDrawerOpen = false;
+          document.getElementById('attachmentDrawer').classList.add('hidden');
+          renderAttachments();
+        });
+        document.getElementById('addUrlBtn').addEventListener('click', () => {
+          const inp = document.getElementById('fileUrlInput');
+          addUrlsFromString(inp.value);
+          inp.value = '';
+        });
+        document.getElementById('fileUrlInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addUrlsFromString(e.target.value);
+            e.target.value = '';
+          }
+        });
+        document.getElementById('fileUrlInput').addEventListener('paste', (e) => {
+          const pasted = e.clipboardData?.getData('text');
+          if (pasted && (pasted.includes('\n') || pasted.includes(' '))) {
+            e.preventDefault();
+            addUrlsFromString(pasted);
+          }
+        });
+        document.getElementById('clearUrlsBtn').addEventListener('click', () => {
+          state.pendingUrls = [];
+          renderAttachments();
+        });
+
+        // Delegated remove URL / preview image in drawer & compact bar
+        const onAttachClick = (e) => {
+          const rem = e.target.closest('.remove-url-btn');
+          if (rem) {
+            const idx = Number(rem.dataset.idx);
+            state.pendingUrls.splice(idx, 1);
+            renderAttachments();
+            return;
+          }
+          const img = e.target.closest('.preview-img-trigger');
+          if (img) {
+            const url = img.dataset.url;
+            document.getElementById('lightboxImg').src = url;
+            const link = document.getElementById('lightboxLink');
+            link.href = url;
+            link.textContent = url;
+            document.getElementById('lightboxModal').classList.remove('hidden');
+          }
+        };
+        document.getElementById('attachedUrlsList').addEventListener('click', onAttachClick);
+        document.getElementById('compactAttachBar').addEventListener('click', onAttachClick);
+
+        // Composer input
+        const promptInput = document.getElementById('promptInput');
+        promptInput.addEventListener('input', () => {
+          autoResizeTextarea();
+          updateCharCounter();
+        });
+        promptInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+          }
+        });
+
+        document.getElementById('sendBtn').addEventListener('click', () => sendMessage());
+        document.getElementById('stopBtn').addEventListener('click', () => {
+          if (activeAbortController) activeAbortController.abort();
+        });
+
+        // Context toggle
+        document.getElementById('contextToggleBtn').addEventListener('click', () => {
+          state.settings.includeContext = !state.settings.includeContext;
+          saveState();
+          updateContextButton();
+        });
+
+        // Persona select
+        document.getElementById('personaSelect').addEventListener('change', (e) => {
+          const p = PERSONAS.find(x => x.id === e.target.value);
+          if (!p) return;
+          state.settings.personaId = p.id;
+          state.settings.systemPrompt = p.system;
+          saveState();
+          populatePersonas();
+          showToast(state.lang === 'ar' ? `تم تفعيل وضع: ${p.ar}` : `Persona: ${p.en}`, 'info');
+        });
+
+        document.getElementById('openPersonaMobileBtn').addEventListener('click', () => {
+          openSettingsModal();
+        });
+
+        // Sound toggle
+        document.getElementById('soundToggleBtn').addEventListener('click', () => {
+          state.settings.sound = !state.settings.sound;
+          saveState();
+          updateSoundIcons();
+          if (state.settings.sound) playTone('send');
+        });
+
+        // Export chat
+        document.getElementById('exportChatBtn').addEventListener('click', exportActiveChatMarkdown);
+
+        // Language switch
+        document.getElementById('langToggleBtn').addEventListener('click', () => {
+          state.lang = state.lang === 'ar' ? 'en' : 'ar';
+          saveState();
+          applyLanguage();
+        });
+
+        // Voice dictation
+        document.getElementById('voiceInputBtn').addEventListener('click', () => {
+          const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+          const btn = document.getElementById('voiceInputBtn');
+          if (!SpeechRecognition) {
+            showToast(t('voiceUnsupported'), 'error');
+            return;
+          }
+          if (isRecording && recognition) {
+            recognition.stop();
+            return;
+          }
+          recognition = new SpeechRecognition();
+          recognition.lang = state.lang === 'ar' ? 'ar-SA' : 'en-US';
+          recognition.interimResults = false;
+          recognition.onstart = () => {
+            isRecording = true;
+            btn.classList.add('mic-active');
+            showToast(t('voiceListening'), 'info');
+          };
+          recognition.onresult = (ev) => {
+            const transcript = ev.results?.[0]?.[0]?.transcript || '';
+            if (transcript) {
+              promptInput.value = (promptInput.value ? promptInput.value + ' ' : '') + transcript;
+              autoResizeTextarea();
+              updateCharCounter();
+            }
+          };
+          recognition.onerror = () => {
+            isRecording = false;
+            btn.classList.remove('mic-active');
+          };
+          recognition.onend = () => {
+            isRecording = false;
+            btn.classList.remove('mic-active');
+          };
+          recognition.start();
+        });
+
+        // Scroll button visibility
+        const vp = document.getElementById('messagesViewport');
+        vp.addEventListener('scroll', () => {
+          const dist = vp.scrollHeight - vp.scrollTop - vp.clientHeight;
+          document.getElementById('scrollBottomBtn').classList.toggle('hidden', dist < 240);
+        });
+        document.getElementById('scrollBottomBtn').addEventListener('click', () => scrollToBottom(false));
+
+        // Settings Modal
+        const openSettingsModal = () => {
+          document.getElementById('settingEndpoint').value = state.settings.endpoint || DEFAULT_ENDPOINT;
+          document.getElementById('settingSystemPrompt').value = state.settings.systemPrompt || PERSONAS[0].system;
+          document.getElementById('settingFontSize').value = state.settings.fontSize || '15px';
+          document.getElementById('settingContextTurns').value = String(state.settings.contextTurns || 6);
+          document.getElementById('settingStream').checked = Boolean(state.settings.stream);
+          document.getElementById('settingSound').checked = Boolean(state.settings.sound);
+          populatePersonas();
+          document.getElementById('settingsModal').classList.remove('hidden');
+        };
+        document.getElementById('openSettingsBtn').addEventListener('click', openSettingsModal);
+
+        document.getElementById('settingsPersonaGrid').addEventListener('click', (e) => {
+          const btn = e.target.closest('.persona-preset-btn');
+          if (!btn) return;
+          const p = PERSONAS.find(x => x.id === btn.dataset.personaId);
+          if (!p) return;
+          document.getElementById('settingSystemPrompt').value = p.system;
+          state.settings.personaId = p.id;
+          populatePersonas();
+        });
+
+        document.getElementById('resetEndpointBtn').addEventListener('click', () => {
+          document.getElementById('settingEndpoint').value = DEFAULT_ENDPOINT;
+        });
+
+        document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+          const ep = document.getElementById('settingEndpoint').value.trim();
+          state.settings.endpoint = /^https?:\/\//i.test(ep) ? ep : DEFAULT_ENDPOINT;
+          state.settings.systemPrompt = document.getElementById('settingSystemPrompt').value.trim() || PERSONAS[0].system;
+          state.settings.fontSize = document.getElementById('settingFontSize').value || '15px';
+          state.settings.contextTurns = Number(document.getElementById('settingContextTurns').value) || 6;
+          state.settings.stream = document.getElementById('settingStream').checked;
+          state.settings.sound = document.getElementById('settingSound').checked;
+          document.documentElement.style.setProperty('--chat-font-size', state.settings.fontSize);
+          saveState();
+          updateSoundIcons();
+          populatePersonas();
+          document.getElementById('settingsModal').classList.add('hidden');
+          showToast(t('settingsSaved'), 'success');
+        });
+
+        document.getElementById('exportAllBtn').addEventListener('click', () => {
+          downloadFile('ilya-ai-backup.json', JSON.stringify({ chats: state.chats, settings: state.settings }, null, 2), 'application/json');
+        });
+
+        document.getElementById('importAllInput').addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (Array.isArray(parsed.chats)) {
+                state.chats = parsed.chats;
+                state.activeChatId = state.chats[0]?.id || null;
+              }
+              if (parsed.settings) {
+                state.settings = { ...state.settings, ...parsed.settings };
+              }
+              saveState();
+              applyLanguage();
+              showToast(t('importSuccess'), 'success');
+            } catch {
+              showToast(t('importError'), 'error');
+            }
+            e.target.value = '';
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('clearAllDataBtn').addEventListener('click', async () => {
+          const ok = await openDialog({ title: t('wipeAllTitle'), body: t('wipeAllMsg'), mode: 'confirm' });
+          if (!ok) return;
+          state.chats = [];
+          state.activeChatId = null;
+          saveState();
+          document.getElementById('settingsModal').classList.add('hidden');
+          renderSidebar();
+          renderMessages();
+        });
+
+        // cURL Modal
+        document.getElementById('openCurlBtn').addEventListener('click', () => {
+          document.getElementById('curlPreviewCode').innerHTML = highlightCode(buildCurlCommand(lastRequestPayload), 'bash');
+          document.getElementById('curlModal').classList.remove('hidden');
+        });
+        document.getElementById('copyCurlBtn').addEventListener('click', async () => {
+          await copyText(buildCurlCommand(lastRequestPayload));
+          showToast(t('copied'), 'success');
+        });
+
+        // Close modal buttons
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-close-modal');
+            if (id === 'dialogModal') closeDialog(null);
+            else document.getElementById(id)?.classList.add('hidden');
+          });
+        });
+
+        // Click backdrop to close modals
+        ['settingsModal', 'curlModal', 'lightboxModal'].forEach(id => {
+          const el = document.getElementById(id);
+          el.addEventListener('click', (e) => {
+            if (e.target === el) el.classList.add('hidden');
+          });
+        });
+
+        // Generic dialog buttons
+        document.getElementById('dialogCancelBtn').addEventListener('click', () => closeDialog(null));
+        document.getElementById('dialogConfirmBtn').addEventListener('click', () => {
+          const inp = document.getElementById('dialogInput');
+          const ta = document.getElementById('dialogTextarea');
+          if (!inp.classList.contains('hidden')) closeDialog(inp.value);
+          else if (!ta.classList.contains('hidden')) closeDialog(ta.value);
+          else closeDialog(true);
+        });
+        document.getElementById('dialogInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            closeDialog(e.target.value);
+          }
+        });
+
+        // Global shortcuts
+        window.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            createNewChat(true);
+            renderSidebar();
+            renderMessages();
+            document.getElementById('promptInput').focus();
+          }
+          if (e.key === 'Escape') {
+            if (isGenerating && activeAbortController) {
+              activeAbortController.abort();
+            }
+            ['settingsModal', 'curlModal', 'lightboxModal'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            if (!document.getElementById('dialogModal').classList.contains('hidden')) closeDialog(null);
+          }
+        });
+      }
+
+      // ============================================================
+      // BOOTSTRAP
+      // ============================================================
+      bindEvents();
+      applyLanguage();
+      if (state.chats.length > 0 && !state.activeChatId) {
+        state.activeChatId = state.chats[0].id;
+      }
+      renderSidebar();
+      renderMessages();
+    })();
+  </script>
+</body>
+</html>
